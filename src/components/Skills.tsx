@@ -548,7 +548,7 @@ function Skills() {
             <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400" />
           </div>
 
-          {/* Technology Cards */}
+          {/* PREMIUM TECHNOLOGY CARDS */}
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {technologies.map((tech, index) => {
               const Icon = tech.icon;
@@ -568,70 +568,244 @@ function Skills() {
                     once: true
                   }}
                   transition={{
-                    duration: 0.6,
+                    duration: 0.65,
                     delay: index * 0.07
                   }}
                   whileHover={{
-                    y: -8,
-                    scale: 1.015
+                    y: -7,
+                    transition: {
+                      duration: 0.3
+                    }
                   }}
-                  className="group relative overflow-hidden rounded-3xl border border-white/[0.07] bg-slate-800/20 p-6 backdrop-blur-xl transition-all duration-500 hover:border-white/20 hover:bg-slate-800/40"
+                  className="
+                    group
+                    relative
+                    isolate
+                    overflow-hidden
+                    rounded-3xl
+                    border
+                    border-white/[0.08]
+                    bg-slate-900/40
+                    p-6
+                    shadow-[0_12px_40px_rgba(0,0,0,0.12)]
+                    backdrop-blur-xl
+                    transition-all
+                    duration-500
+                    hover:border-cyan-400/25
+                    hover:bg-slate-800/60
+                    hover:shadow-[0_15px_45px_rgba(14,165,233,0.10)]
+                  "
                 >
-                  {/* Background Glow */}
+                  {/* Subtle Card Glow */}
                   <div
-                    className={`pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full ${tech.glow} opacity-0 blur-[65px] transition-opacity duration-700 group-hover:opacity-100`}
+                    className={`
+                      pointer-events-none
+                      absolute
+                      -right-16
+                      -top-16
+                      -z-10
+                      h-44
+                      w-44
+                      rounded-full
+                      ${tech.glow}
+                      opacity-30
+                      blur-[75px]
+                      transition-all
+                      duration-700
+                      group-hover:scale-150
+                      group-hover:opacity-80
+                    `}
                   />
 
-                  {/* Top Accent */}
+                  {/* Top Gradient Line */}
                   <div
-                    className={`absolute left-0 top-0 h-[2px] w-0 bg-gradient-to-r ${tech.color} transition-all duration-700 group-hover:w-full`}
+                    className={`
+                      absolute
+                      left-0
+                      top-0
+                      h-[2px]
+                      w-full
+                      origin-left
+                      scale-x-0
+                      bg-gradient-to-r
+                      ${tech.color}
+                      transition-transform
+                      duration-700
+                      group-hover:scale-x-100
+                    `}
                   />
 
-                  {/* Icon */}
+                  {/* Card Header */}
                   <div className="relative mb-7 flex items-center justify-between">
+
+                    {/* Icon Container */}
                     <motion.div
                       whileHover={{
-                        rotate: 10,
-                        scale: 1.1
+                        rotate: 8,
+                        scale: 1.08
                       }}
                       transition={{
-                        duration: 0.3
+                        type: 'spring',
+                        stiffness: 250,
+                        damping: 15
                       }}
-                      className={`flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] ${tech.iconColor}`}
+                      className={`
+                        relative
+                        flex
+                        h-14
+                        w-14
+                        items-center
+                        justify-center
+                        overflow-hidden
+                        rounded-2xl
+                        border
+                        border-white/[0.09]
+                        bg-gradient-to-br
+                        from-white/[0.09]
+                        to-white/[0.02]
+                        ${tech.iconColor}
+                        shadow-lg
+                        transition-all
+                        duration-500
+                        group-hover:border-white/20
+                      `}
                     >
-                      <Icon size={27} strokeWidth={1.7} />
+                      <div
+                        className={`
+                          pointer-events-none
+                          absolute
+                          inset-0
+                          ${tech.glow}
+                          opacity-40
+                          transition-opacity
+                          duration-500
+                          group-hover:opacity-100
+                        `}
+                      />
+
+                      <Icon
+                        size={27}
+                        strokeWidth={1.7}
+                        className="relative z-10"
+                      />
                     </motion.div>
 
-                    <span className="text-[9px] font-bold tracking-[0.2em] text-gray-600">
+                    {/* Number */}
+                    <span
+                      className="
+                        rounded-lg
+                        border
+                        border-white/[0.06]
+                        bg-white/[0.025]
+                        px-2.5
+                        py-1.5
+                        text-[9px]
+                        font-black
+                        tracking-[0.2em]
+                        text-gray-500
+                        transition-colors
+                        duration-300
+                        group-hover:border-cyan-400/20
+                        group-hover:text-cyan-400
+                      "
+                    >
                       {String(index + 1).padStart(2, '0')}
                     </span>
                   </div>
 
-                  {/* Content */}
+                  {/* Card Content */}
                   <div className="relative">
-                    <h3 className="mb-3 text-base font-black uppercase tracking-wide text-white transition-colors duration-300 group-hover:text-cyan-300">
+                    <h3
+                      className="
+                        mb-3
+                        text-base
+                        font-black
+                        uppercase
+                        leading-snug
+                        tracking-wide
+                        text-white
+                        transition-colors
+                        duration-300
+                        group-hover:text-cyan-300
+                      "
+                    >
                       {tech.name}
                     </h3>
 
-                    <p className="mb-6 min-h-[52px] text-xs leading-6 text-gray-400">
+                    <p
+                      className="
+                        mb-6
+                        min-h-[52px]
+                        text-xs
+                        leading-6
+                        text-gray-400
+                        transition-colors
+                        duration-300
+                        group-hover:text-gray-300
+                      "
+                    >
                       {tech.description}
                     </p>
 
-                    {/* Technologies */}
+                    {/* Technology Tags */}
                     <div className="border-t border-white/[0.07] pt-4">
-                      <p className="mb-2 text-[8px] font-black uppercase tracking-[0.2em] text-gray-600">
-                        Technologies
+                      <p
+                        className="
+                          mb-3
+                          text-[8px]
+                          font-black
+                          uppercase
+                          tracking-[0.22em]
+                          text-gray-500
+                        "
+                      >
+                        Technology Ecosystem
                       </p>
 
-                      <p className="text-[10px] font-semibold leading-5 text-gray-300">
-                        {tech.technologies}
-                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {tech.technologies.split(' · ').map((item) => (
+                          <span
+                            key={item}
+                            className="
+                              rounded-lg
+                              border
+                              border-white/[0.07]
+                              bg-white/[0.035]
+                              px-2.5
+                              py-1.5
+                              text-[9px]
+                              font-semibold
+                              tracking-wide
+                              text-gray-300
+                              transition-all
+                              duration-300
+                              group-hover:border-cyan-400/15
+                              group-hover:bg-cyan-400/[0.06]
+                              group-hover:text-cyan-200
+                            "
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
                   {/* Bottom Accent */}
                   <div
-                    className={`absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r ${tech.color} transition-all duration-700 group-hover:w-full`}
+                    className={`
+                      absolute
+                      bottom-0
+                      left-6
+                      right-6
+                      h-px
+                      bg-gradient-to-r
+                      ${tech.color}
+                      opacity-0
+                      transition-opacity
+                      duration-500
+                      group-hover:opacity-80
+                    `}
                   />
                 </motion.div>
               );
