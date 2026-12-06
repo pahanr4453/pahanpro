@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import {
@@ -120,12 +121,9 @@ const App: React.FC = () => {
                 ? `
                   top-3
                   w-[94%]
-
                   sm:w-[92%]
-
                   lg:top-4
                   lg:w-[86%]
-
                   xl:w-[78%]
                   2xl:w-[72%]
                 `
@@ -154,9 +152,7 @@ const App: React.FC = () => {
                     px-4
                     py-3
                     shadow-[0_20px_60px_rgba(0,0,0,0.62)]
-
                     sm:px-5
-
                     lg:rounded-[24px]
                     lg:bg-[#07101f]/82
                     lg:px-7
@@ -167,13 +163,10 @@ const App: React.FC = () => {
                     bg-[#01030b]/88
                     px-5
                     py-5
-
                     sm:px-6
-
                     lg:bg-[#010413]/25
                     lg:px-10
                     lg:py-6
-
                     xl:px-12
                   `
               }
@@ -222,7 +215,7 @@ const App: React.FC = () => {
                   gap-3
                 "
               >
-                {/* SP LOGO */}
+                {/* ORIGINAL SP LOGO */}
                 <motion.div
                   whileHover={{
                     rotate: 0,
@@ -279,7 +272,7 @@ const App: React.FC = () => {
                   />
                 </motion.div>
 
-                {/* BRAND TEXT */}
+                {/* ORIGINAL BRAND TEXT */}
                 <div className="flex min-w-0 flex-col">
                   <span
                     className="
@@ -291,7 +284,6 @@ const App: React.FC = () => {
                       leading-none
                       tracking-tighter
                       text-white
-
                       sm:text-sm
                       lg:text-lg
                     "
@@ -311,7 +303,6 @@ const App: React.FC = () => {
                       uppercase
                       tracking-[0.24em]
                       text-blue-400/50
-
                       sm:tracking-[0.3em]
                       lg:text-[7px]
                     "
@@ -449,7 +440,7 @@ const App: React.FC = () => {
               ========================================= */}
               <div className="hidden items-center gap-4 xl:flex">
 
-                {/* SIGNATURE */}
+                {/* ARTISTIC SIGNATURE */}
                 <motion.div
                   initial={{
                     opacity: 0,
@@ -473,15 +464,16 @@ const App: React.FC = () => {
                     text-right
                   "
                 >
+                  {/* SIGNATURE GLOW */}
                   <div
                     className="
                       pointer-events-none
                       absolute
-                      -inset-3
+                      -inset-4
                       rounded-full
-                      bg-blue-500/[0.035]
+                      bg-blue-500/[0.07]
                       opacity-0
-                      blur-xl
+                      blur-2xl
                       transition-opacity
                       duration-500
                       group-hover/signature:opacity-100
@@ -489,42 +481,45 @@ const App: React.FC = () => {
                   />
 
                   <div className="relative">
-                    <motion.span
-                      whileHover={{ x: -2 }}
-                      className="
-                        block
-                        text-[9px]
-                        font-medium
-                        italic
-                        tracking-[0.12em]
-                        text-white/35
-                        transition-all
-                        duration-300
-                        group-hover/signature:text-white/65
-                      "
-                    >
-                      Senesh
-                    </motion.span>
 
-                    <motion.span
-                      whileHover={{ x: 3 }}
-                      className="
-                        mt-0.5
-                        block
-                        text-[15px]
-                        font-semibold
-                        italic
-                        tracking-[0.08em]
-                        text-blue-400/90
-                        transition-all
-                        duration-300
-                        group-hover/signature:text-cyan-300
-                      "
+                    {/* HANDWRITTEN NAME */}
+                    <motion.div
+                      whileHover={{
+                        scale: 1.04,
+                        rotate: -2,
+                      }}
+                      transition={{
+                        duration: 0.3,
+                      }}
+                      className="relative"
                     >
-                      Pahan
-                    </motion.span>
+                      <span
+                        className="
+                          block
+                          whitespace-nowrap
+                          text-[27px]
+                          font-medium
+                          italic
+                          leading-none
+                          tracking-[-0.07em]
+                          text-white/90
+                          transition-all
+                          duration-500
+                          group-hover/signature:text-white
+                        "
+                        style={{
+                          fontFamily: "'Brush Script MT', 'Segoe Script', cursive",
+                        }}
+                      >
+                        Senesh{' '}
+                        <span className="text-cyan-300">
+                          Pahan
+                        </span>
+                      </span>
+                    </motion.div>
 
-                    <motion.span
+                    {/* SIGNATURE UNDERLINE */}
+                    <motion.div
                       initial={{
                         scaleX: 0,
                       }}
@@ -533,65 +528,68 @@ const App: React.FC = () => {
                       }}
                       transition={{
                         delay: 0.7,
-                        duration: 0.8,
+                        duration: 0.9,
                         ease: 'easeOut',
                       }}
                       className="
                         absolute
                         -bottom-2
                         right-0
-                        h-px
-                        w-[110%]
+                        h-[1.5px]
+                        w-[95%]
                         origin-right
+                        rounded-full
                         bg-gradient-to-l
-                        from-cyan-300/75
-                        via-blue-500/40
+                        from-cyan-300
+                        via-blue-400/70
                         to-transparent
                       "
                     />
 
-                    <motion.span
+                    {/* SIGNATURE STROKE */}
+                    <motion.div
                       initial={{
                         width: 0,
                         opacity: 0,
                       }}
                       animate={{
-                        width: 24,
+                        width: 22,
                         opacity: 1,
                       }}
                       transition={{
                         delay: 1,
-                        duration: 0.55,
+                        duration: 0.6,
                       }}
                       className="
                         absolute
-                        -bottom-[7px]
-                        -right-3
+                        -bottom-[5px]
+                        -right-2
                         h-px
-                        rotate-[-18deg]
-                        bg-blue-300/50
+                        rotate-[-25deg]
+                        bg-cyan-200/70
                       "
                     />
 
+                    {/* SPARKLE */}
                     <motion.div
                       animate={{
-                        opacity: [0.15, 0.75, 0.15],
-                        scale: [0.9, 1.1, 0.9],
-                        rotate: [0, 10, 0],
+                        opacity: [0.2, 0.9, 0.2],
+                        scale: [0.8, 1.2, 0.8],
+                        rotate: [0, 20, 0],
                       }}
                       transition={{
-                        duration: 2.8,
+                        duration: 3,
                         repeat: Infinity,
                         ease: 'easeInOut',
                       }}
                       className="
                         absolute
                         -right-4
-                        -top-1
-                        text-cyan-300/45
+                        -top-2
+                        text-cyan-300/70
                       "
                     >
-                      <Sparkles size={9} />
+                      <Sparkles size={11} />
                     </motion.div>
                   </div>
                 </motion.div>
@@ -977,7 +975,7 @@ const App: React.FC = () => {
                         pt-5
                       "
                     >
-                      {/* DARK MOBILE SIGNATURE */}
+                      {/* ARTISTIC MOBILE SIGNATURE */}
                       <div
                         className="
                           mb-5
@@ -987,32 +985,35 @@ const App: React.FC = () => {
                           gap-3
                         "
                       >
-                        <div className="relative text-center">
-                          <span
-                            className="
-                              block
-                              text-[10px]
-                              font-medium
-                              italic
-                              tracking-[0.1em]
-                              text-white/40
-                            "
-                          >
-                            Senesh
-                          </span>
+                        <motion.div
+                          whileHover={{
+                            scale: 1.05,
+                            rotate: -2,
+                          }}
+                          className="relative text-center"
+                        >
+                          <div className="pointer-events-none absolute -inset-4 rounded-full bg-blue-500/[0.07] blur-2xl" />
 
                           <span
                             className="
-                              mt-0.5
+                              relative
                               block
-                              text-[15px]
-                              font-semibold
+                              whitespace-nowrap
+                              text-[27px]
+                              font-medium
                               italic
-                              tracking-[0.08em]
-                              text-blue-300/85
+                              leading-none
+                              tracking-[-0.07em]
+                              text-white/90
                             "
+                            style={{
+                              fontFamily: "'Brush Script MT', 'Segoe Script', cursive",
+                            }}
                           >
-                            Pahan
+                            Senesh{' '}
+                            <span className="text-cyan-300">
+                              Pahan
+                            </span>
                           </span>
 
                           <motion.div
@@ -1024,21 +1025,42 @@ const App: React.FC = () => {
                             }}
                             transition={{
                               delay: 0.35,
-                              duration: 0.5,
+                              duration: 0.6,
                             }}
                             className="
                               mx-auto
                               mt-2
-                              h-px
-                              w-16
+                              h-[1.5px]
+                              w-[90%]
                               origin-center
+                              rounded-full
                               bg-gradient-to-r
                               from-transparent
-                              via-blue-300/45
+                              via-cyan-300/70
                               to-transparent
                             "
                           />
-                        </div>
+
+                          <motion.div
+                            animate={{
+                              opacity: [0.2, 0.9, 0.2],
+                              scale: [0.8, 1.2, 0.8],
+                            }}
+                            transition={{
+                              duration: 3,
+                              repeat: Infinity,
+                              ease: 'easeInOut',
+                            }}
+                            className="
+                              absolute
+                              -right-4
+                              -top-2
+                              text-cyan-300/70
+                            "
+                          >
+                            <Sparkles size={11} />
+                          </motion.div>
+                        </motion.div>
                       </div>
 
                       {/* DARK LET'S TALK */}
