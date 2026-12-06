@@ -24,21 +24,14 @@ import {
   ShieldCheck,
   Palette,
   Zap,
+  Star,
 } from 'lucide-react';
 
 const Hero: React.FC = () => {
-  // =========================================================
-  // NAME TYPEWRITER
-  // =========================================================
-
   const fullText = 'Senesh Pahan';
 
   const [text, setText] = useState('');
   const [nameFinished, setNameFinished] = useState(false);
-
-  // =========================================================
-  // ROLE TYPEWRITER
-  // =========================================================
 
   const roles = [
     'Digital Innovator',
@@ -52,10 +45,6 @@ const Hero: React.FC = () => {
   const [roleText, setRoleText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // =========================================================
-  // TOUCH EFFECT
-  // =========================================================
-
   const [touchRipple, setTouchRipple] = useState<{
     x: number;
     y: number;
@@ -65,10 +54,6 @@ const Hero: React.FC = () => {
   const [isTouching, setIsTouching] = useState(false);
 
   const rippleTimeout = useRef<number | null>(null);
-
-  // =========================================================
-  // PARALLAX
-  // =========================================================
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -85,9 +70,7 @@ const Hero: React.FC = () => {
     mass: 0.7,
   });
 
-  // =========================================================
-  // NAME TYPING
-  // =========================================================
+  // NAME TYPEWRITER
 
   useEffect(() => {
     let currentIndex = 0;
@@ -112,9 +95,7 @@ const Hero: React.FC = () => {
     };
   }, []);
 
-  // =========================================================
-  // ROLE TYPING
-  // =========================================================
+  // ROLE TYPEWRITER
 
   useEffect(() => {
     if (!nameFinished) return;
@@ -154,9 +135,7 @@ const Hero: React.FC = () => {
     return () => window.clearTimeout(timeout);
   }, [roleText, isDeleting, roleIndex, nameFinished]);
 
-  // =========================================================
   // MOUSE MOVE
-  // =========================================================
 
   const handleMouseMove = (
     e: React.MouseEvent<HTMLElement>
@@ -178,9 +157,7 @@ const Hero: React.FC = () => {
     mouseY.set(0);
   };
 
-  // =========================================================
   // TOUCH START
-  // =========================================================
 
   const handleTouchStart = (
     e: React.TouchEvent<HTMLElement>
@@ -207,9 +184,7 @@ const Hero: React.FC = () => {
     setIsTouching(true);
   };
 
-  // =========================================================
   // TOUCH MOVE
-  // =========================================================
 
   const handleTouchMove = (
     e: React.TouchEvent<HTMLElement>
@@ -232,13 +207,10 @@ const Hero: React.FC = () => {
     setIsTouching(true);
   };
 
-  // =========================================================
   // TOUCH END
-  // =========================================================
 
   const handleTouchEnd = () => {
     setIsTouching(false);
-
     resetParallax();
 
     rippleTimeout.current = window.setTimeout(() => {
@@ -254,9 +226,7 @@ const Hero: React.FC = () => {
     };
   }, []);
 
-  // =========================================================
   // SCROLL BUTTONS
-  // =========================================================
 
   const scrollToProjects = () => {
     document.getElementById('portfolio')?.scrollIntoView({
@@ -270,9 +240,7 @@ const Hero: React.FC = () => {
     });
   };
 
-  // =========================================================
   // SOCIAL LINKS
-  // =========================================================
 
   const socials = [
     {
@@ -322,19 +290,12 @@ const Hero: React.FC = () => {
         lg:px-14
       "
     >
-      {/* =====================================================
-          BACKGROUND
-      ===================================================== */}
+      {/* BACKGROUND */}
 
       <div className="pointer-events-none absolute inset-0">
 
-        {/* MAIN BLUE GLOW */}
-
         <motion.div
-          style={{
-            x: springX,
-            y: springY,
-          }}
+          style={{ x: springX, y: springY }}
           className="
             absolute
             -left-28
@@ -350,8 +311,6 @@ const Hero: React.FC = () => {
             lg:w-[650px]
           "
         />
-
-        {/* CYAN GLOW */}
 
         <motion.div
           animate={{
@@ -375,13 +334,8 @@ const Hero: React.FC = () => {
           "
         />
 
-        {/* TECH ICONS */}
-
         <motion.div
-          style={{
-            x: springX,
-            y: springY,
-          }}
+          style={{ x: springX, y: springY }}
           className="absolute inset-0"
         >
           <div className="absolute left-[7%] top-[13%] hidden sm:block">
@@ -408,8 +362,6 @@ const Hero: React.FC = () => {
             <Zap size={27} className="text-cyan-300/10" />
           </div>
         </motion.div>
-
-        {/* PARTICLES */}
 
         {[15, 28, 44, 63, 76].map((left, i) => (
           <motion.span
@@ -439,19 +391,10 @@ const Hero: React.FC = () => {
           />
         ))}
 
-        {/* MOBILE TOUCH GLOW */}
-
         <motion.div
-          animate={{
-            opacity: isTouching ? 1 : 0,
-          }}
-          transition={{
-            duration: 0.2,
-          }}
-          style={{
-            x: springX,
-            y: springY,
-          }}
+          animate={{ opacity: isTouching ? 1 : 0 }}
+          transition={{ duration: 0.2 }}
+          style={{ x: springX, y: springY }}
           className="
             absolute
             left-1/2
@@ -468,25 +411,15 @@ const Hero: React.FC = () => {
         />
       </div>
 
-      {/* =====================================================
-          TOUCH RIPPLE
-      ===================================================== */}
+      {/* TOUCH RIPPLE */}
 
       <AnimatePresence>
         {touchRipple && (
           <motion.div
             key={touchRipple.id}
-            initial={{
-              scale: 0,
-              opacity: 0.7,
-            }}
-            animate={{
-              scale: 3.4,
-              opacity: 0,
-            }}
-            exit={{
-              opacity: 0,
-            }}
+            initial={{ scale: 0, opacity: 0.7 }}
+            animate={{ scale: 3.4, opacity: 0 }}
+            exit={{ opacity: 0 }}
             transition={{
               duration: 0.7,
               ease: 'easeOut',
@@ -512,9 +445,7 @@ const Hero: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* =====================================================
-          MAIN HERO
-      ===================================================== */}
+      {/* MAIN HERO */}
 
       <div
         className="
@@ -543,19 +474,11 @@ const Hero: React.FC = () => {
           "
         >
 
-          {/* =================================================
-              PROFILE
-          ================================================= */}
+          {/* PROFILE */}
 
           <motion.div
-            initial={{
-              opacity: 0,
-              x: -55,
-            }}
-            animate={{
-              opacity: 1,
-              x: 0,
-            }}
+            initial={{ opacity: 0, x: -55 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{
               duration: 0.9,
               ease: 'easeOut',
@@ -573,11 +496,7 @@ const Hero: React.FC = () => {
           >
             <div className="relative flex flex-col items-center">
 
-              {/* PHOTO AREA */}
-
               <div className="relative">
-
-                {/* PHOTO GLOW */}
 
                 <motion.div
                   animate={{
@@ -601,12 +520,8 @@ const Hero: React.FC = () => {
                   "
                 />
 
-                {/* OUTER ORBIT */}
-
                 <motion.div
-                  animate={{
-                    rotate: 360,
-                  }}
+                  animate={{ rotate: 360 }}
                   transition={{
                     duration: 35,
                     repeat: Infinity,
@@ -622,12 +537,8 @@ const Hero: React.FC = () => {
                   "
                 />
 
-                {/* INNER ORBIT */}
-
                 <motion.div
-                  animate={{
-                    rotate: -360,
-                  }}
+                  animate={{ rotate: -360 }}
                   transition={{
                     duration: 48,
                     repeat: Infinity,
@@ -641,8 +552,6 @@ const Hero: React.FC = () => {
                     border-cyan-400/[0.08]
                   "
                 />
-
-                {/* PROFILE IMAGE */}
 
                 <div
                   className="
@@ -674,8 +583,6 @@ const Hero: React.FC = () => {
                   />
                 </div>
 
-                {/* SPARKLE */}
-
                 <motion.div
                   animate={{
                     y: [0, -7, 0],
@@ -685,12 +592,7 @@ const Hero: React.FC = () => {
                     duration: 3,
                     repeat: Infinity,
                   }}
-                  className="
-                    absolute
-                    -right-2
-                    -top-3
-                    sm:-right-4
-                  "
+                  className="absolute -right-2 -top-3 sm:-right-4"
                 >
                   <Sparkles
                     size={42}
@@ -700,7 +602,6 @@ const Hero: React.FC = () => {
                     "
                   />
                 </motion.div>
-
               </div>
 
               {/* CREATIVE TECHNOLOGIST BADGE */}
@@ -721,10 +622,7 @@ const Hero: React.FC = () => {
                   duration: 0.6,
                   ease: 'easeOut',
                 }}
-                whileHover={{
-                  y: -4,
-                  scale: 1.02,
-                }}
+                whileHover={{ y: -4, scale: 1.02 }}
                 className="
                   relative
                   z-20
@@ -761,9 +659,6 @@ const Hero: React.FC = () => {
                     sm:py-3.5
                   "
                 >
-
-                  {/* BACKGROUND GLOW */}
-
                   <div
                     className="
                       pointer-events-none
@@ -779,8 +674,6 @@ const Hero: React.FC = () => {
                     "
                   />
 
-                  {/* ICONS */}
-
                   <div
                     className="
                       relative
@@ -792,115 +685,56 @@ const Hero: React.FC = () => {
                       sm:gap-1.5
                     "
                   >
-
                     <motion.div
-                      whileHover={{
-                        y: -2,
-                        scale: 1.07,
-                      }}
+                      whileHover={{ y: -2, scale: 1.07 }}
                       className="
-                        flex
-                        h-8
-                        w-8
-                        items-center
-                        justify-center
-                        rounded-lg
-                        border
-                        border-purple-400/[0.08]
-                        bg-purple-500/[0.07]
-                        text-purple-400
-                        sm:h-9
-                        sm:w-9
+                        flex h-8 w-8 items-center justify-center
+                        rounded-lg border border-purple-400/[0.08]
+                        bg-purple-500/[0.07] text-purple-400
+                        sm:h-9 sm:w-9
                       "
                     >
                       <Palette size={15} />
                     </motion.div>
 
                     <motion.div
-                      whileHover={{
-                        y: -2,
-                        scale: 1.07,
-                      }}
+                      whileHover={{ y: -2, scale: 1.07 }}
                       className="
-                        flex
-                        h-8
-                        w-8
-                        items-center
-                        justify-center
-                        rounded-lg
-                        border
-                        border-cyan-400/[0.08]
-                        bg-cyan-500/[0.07]
-                        text-cyan-400
-                        sm:h-9
-                        sm:w-9
+                        flex h-8 w-8 items-center justify-center
+                        rounded-lg border border-cyan-400/[0.08]
+                        bg-cyan-500/[0.07] text-cyan-400
+                        sm:h-9 sm:w-9
                       "
                     >
                       <Code2 size={15} />
                     </motion.div>
 
                     <motion.div
-                      whileHover={{
-                        y: -2,
-                        scale: 1.07,
-                      }}
+                      whileHover={{ y: -2, scale: 1.07 }}
                       className="
-                        flex
-                        h-8
-                        w-8
-                        items-center
-                        justify-center
-                        rounded-lg
-                        border
-                        border-emerald-400/[0.08]
-                        bg-emerald-500/[0.07]
-                        text-emerald-400
-                        sm:h-9
-                        sm:w-9
+                        flex h-8 w-8 items-center justify-center
+                        rounded-lg border border-emerald-400/[0.08]
+                        bg-emerald-500/[0.07] text-emerald-400
+                        sm:h-9 sm:w-9
                       "
                     >
                       <ShieldCheck size={15} />
                     </motion.div>
-
                   </div>
 
-                  {/* BADGE TEXT */}
-
-                  <div
-                    className="
-                      relative
-                      z-10
-                      min-w-0
-                      flex-1
-                      text-left
-                    "
-                  >
-                    <p
-                      className="
-                        whitespace-nowrap
-                        text-[11px]
-                        font-black
-                        leading-none
-                        text-white
-                        sm:text-[13px]
-                      "
-                    >
+                  <div className="relative z-10 min-w-0 flex-1 text-left">
+                    <p className="
+                      whitespace-nowrap text-[11px] font-black
+                      leading-none text-white sm:text-[13px]
+                    ">
                       Creative Technologist
                     </p>
 
-                    <p
-                      className="
-                        mt-1.5
-                        whitespace-nowrap
-                        text-[6px]
-                        font-black
-                        uppercase
-                        tracking-[0.11em]
-                        text-blue-400
-                        sm:text-[7px]
-                        sm:tracking-[0.13em]
-                      "
-                    >
+                    <p className="
+                      mt-1.5 whitespace-nowrap text-[6px]
+                      font-black uppercase tracking-[0.11em]
+                      text-blue-400 sm:text-[7px] sm:tracking-[0.13em]
+                    ">
                       Design
                       <span className="mx-1 text-blue-500/50">•</span>
                       Code
@@ -908,19 +742,11 @@ const Hero: React.FC = () => {
                       Security
                     </p>
 
-                    <p
-                      className="
-                        mt-1.5
-                        whitespace-nowrap
-                        text-[6px]
-                        font-semibold
-                        uppercase
-                        tracking-[0.08em]
-                        text-slate-500
-                        sm:text-[6.5px]
-                        sm:tracking-[0.1em]
-                      "
-                    >
+                    <p className="
+                      mt-1.5 whitespace-nowrap text-[6px]
+                      font-semibold uppercase tracking-[0.08em]
+                      text-slate-500 sm:text-[6.5px] sm:tracking-[0.1em]
+                    ">
                       Founder
                       <span className="mx-1.5 text-blue-500/40">•</span>
                       <span className="text-slate-400">
@@ -929,12 +755,8 @@ const Hero: React.FC = () => {
                     </p>
                   </div>
 
-                  {/* PREMIUM SHINE */}
-
                   <motion.div
-                    animate={{
-                      x: [-100, 360],
-                    }}
+                    animate={{ x: [-100, 360] }}
                     transition={{
                       duration: 4.5,
                       repeat: Infinity,
@@ -942,106 +764,126 @@ const Hero: React.FC = () => {
                       ease: 'easeInOut',
                     }}
                     className="
-                      pointer-events-none
-                      absolute
-                      -top-10
-                      h-28
-                      w-7
-                      rotate-12
-                      bg-white/[0.025]
-                      blur-md
+                      pointer-events-none absolute -top-10
+                      h-28 w-7 rotate-12 bg-white/[0.025] blur-md
                     "
                   />
-
                 </div>
               </motion.div>
-
             </div>
           </motion.div>
 
-          {/* =================================================
-              HERO TEXT
-          ================================================= */}
+          {/* HERO TEXT */}
 
           <div className="text-center lg:text-left">
 
-            {/* INTRO */}
+            {/* PREMIUM INTRO LABEL */}
 
             <motion.div
-              initial={{
-                opacity: 0,
-                y: 15,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
                 delay: 0.15,
                 duration: 0.7,
               }}
               className="
-                mb-1
-                text-3xl
-                font-black
-                tracking-tight
-                text-white
-                sm:text-4xl
-                md:text-5xl
+                mb-5
+                flex
+                items-center
+                justify-center
+                gap-3
+                lg:justify-start
               "
             >
-              I'm
+              <motion.span
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{
+                  delay: 0.45,
+                  duration: 0.7,
+                }}
+                className="
+                  h-[2px]
+                  w-9
+                  origin-left
+                  rounded-full
+                  bg-gradient-to-r
+                  from-cyan-400
+                  to-blue-600
+                  shadow-[0_0_12px_rgba(34,211,238,0.7)]
+                  sm:w-12
+                "
+              />
+
+              <span className="
+                text-[10px]
+                font-bold
+                uppercase
+                tracking-[0.32em]
+                text-slate-400
+                sm:text-xs
+                sm:tracking-[0.4em]
+              ">
+                Hello, I'm
+              </span>
+
+              <motion.span
+                animate={{
+                  opacity: [0.4, 1, 0.4],
+                  scale: [0.85, 1.15, 0.85],
+                }}
+                transition={{
+                  duration: 2.2,
+                  repeat: Infinity,
+                }}
+                className="
+                  h-1.5
+                  w-1.5
+                  rounded-full
+                  bg-cyan-400
+                  shadow-[0_0_12px_rgba(34,211,238,0.9)]
+                "
+              />
             </motion.div>
 
             {/* NAME */}
 
             <motion.h1
-              initial={{
-                opacity: 0,
-                y: 25,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
                 delay: 0.2,
                 duration: 0.8,
               }}
               className="font-black tracking-[-0.055em]"
             >
-              <span
-                className="
-                  block
-                  min-h-[58px]
-                  text-5xl
-                  leading-[0.95]
-                  sm:min-h-[70px]
-                  sm:text-6xl
-                  md:min-h-[85px]
-                  md:text-7xl
-                  lg:min-h-[100px]
-                  lg:text-[6.2rem]
-                "
-              >
-                <span
-                  className="
-                    bg-gradient-to-r
-                    from-white
-                    via-blue-100
-                    to-blue-500
-                    bg-clip-text
-                    text-transparent
-                  "
-                >
+              <span className="
+                block
+                min-h-[58px]
+                text-5xl
+                leading-[1.05]
+                sm:min-h-[70px]
+                sm:text-6xl
+                md:min-h-[85px]
+                md:text-7xl
+                lg:min-h-[100px]
+                lg:text-[6.2rem]
+              ">
+                <span className="
+                  bg-gradient-to-r
+                  from-white
+                  via-blue-100
+                  to-blue-500
+                  bg-clip-text
+                  text-transparent
+                  drop-shadow-[0_0_30px_rgba(59,130,246,0.12)]
+                ">
                   {text}
                 </span>
 
                 {!nameFinished && (
                   <motion.span
-                    animate={{
-                      opacity: [1, 0.2, 1],
-                    }}
+                    animate={{ opacity: [1, 0.2, 1] }}
                     transition={{
                       duration: 0.75,
                       repeat: Infinity,
@@ -1057,22 +899,17 @@ const Hero: React.FC = () => {
             {/* ROLE TYPEWRITER */}
 
             <motion.div
-              initial={{
-                opacity: 0,
-                y: 10,
-              }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{
                 opacity: nameFinished ? 1 : 0,
                 y: nameFinished ? 0 : 10,
               }}
-              transition={{
-                duration: 0.55,
-              }}
+              transition={{ duration: 0.55 }}
               className="
                 mx-auto
                 mb-7
                 flex
-                min-h-[35px]
+                min-h-[42px]
                 max-w-xl
                 items-center
                 justify-center
@@ -1080,49 +917,58 @@ const Hero: React.FC = () => {
                 lg:justify-start
               "
             >
-              <span
-                className="
-                  text-[11px]
+              <div className="
+                inline-flex
+                min-h-[36px]
+                items-center
+                gap-2
+                rounded-full
+                border
+                border-blue-400/15
+                bg-blue-500/[0.055]
+                px-4
+                py-2
+                shadow-[0_0_25px_rgba(37,99,235,0.07)]
+                backdrop-blur-xl
+              ">
+                <Star
+                  size={12}
+                  className="shrink-0 fill-cyan-400/20 text-cyan-400"
+                />
+
+                <span className="
+                  text-[10px]
                   font-black
                   uppercase
-                  tracking-[0.18em]
-                  text-blue-400
+                  tracking-[0.16em]
+                  text-blue-300
                   sm:text-xs
-                  sm:tracking-[0.24em]
+                  sm:tracking-[0.22em]
                   md:text-sm
-                  md:tracking-[0.28em]
-                "
-              >
-                {roleText}
+                ">
+                  {roleText}
 
-                {nameFinished && (
-                  <motion.span
-                    animate={{
-                      opacity: [1, 0.1, 1],
-                    }}
-                    transition={{
-                      duration: 0.8,
-                      repeat: Infinity,
-                    }}
-                    className="ml-1 inline-block text-cyan-300"
-                  >
-                    |
-                  </motion.span>
-                )}
-              </span>
+                  {nameFinished && (
+                    <motion.span
+                      animate={{ opacity: [1, 0.1, 1] }}
+                      transition={{
+                        duration: 0.8,
+                        repeat: Infinity,
+                      }}
+                      className="ml-1 inline-block text-cyan-300"
+                    >
+                      |
+                    </motion.span>
+                  )}
+                </span>
+              </div>
             </motion.div>
 
             {/* DESCRIPTION */}
 
             <motion.p
-              initial={{
-                opacity: 0,
-                y: 12,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
                 delay: 0.65,
                 duration: 0.8,
@@ -1141,17 +987,15 @@ const Hero: React.FC = () => {
               "
             >
               Building{' '}
-              <span
-                className="
-                  font-semibold
-                  italic
-                  text-white
-                  underline
-                  decoration-blue-500/60
-                  decoration-2
-                  underline-offset-8
-                "
-              >
+              <span className="
+                font-semibold
+                italic
+                text-white
+                underline
+                decoration-blue-500/60
+                decoration-2
+                underline-offset-8
+              ">
                 meaningful digital experiences
               </span>{' '}
               through technology, creative problem-solving,
@@ -1162,14 +1006,8 @@ const Hero: React.FC = () => {
             {/* BUTTONS */}
 
             <motion.div
-              initial={{
-                opacity: 0,
-                y: 20,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
                 delay: 0.8,
                 duration: 0.7,
@@ -1184,17 +1022,9 @@ const Hero: React.FC = () => {
                 lg:justify-start
               "
             >
-
-              {/* VIEW WORK */}
-
               <motion.button
-                whileHover={{
-                  y: -3,
-                  scale: 1.02,
-                }}
-                whileTap={{
-                  scale: 0.97,
-                }}
+                whileHover={{ y: -3, scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={scrollToProjects}
                 className="
                   group
@@ -1232,16 +1062,9 @@ const Hero: React.FC = () => {
                 />
               </motion.button>
 
-              {/* LET'S TALK */}
-
               <motion.button
-                whileHover={{
-                  y: -3,
-                  scale: 1.02,
-                }}
-                whileTap={{
-                  scale: 0.97,
-                }}
+                whileHover={{ y: -3, scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={scrollToContact}
                 className="
                   group
@@ -1280,20 +1103,13 @@ const Hero: React.FC = () => {
                   "
                 />
               </motion.button>
-
             </motion.div>
 
             {/* SOCIALS */}
 
             <motion.div
-              initial={{
-                opacity: 0,
-                y: 18,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
                 delay: 0.95,
                 duration: 0.7,
@@ -1321,13 +1137,8 @@ const Hero: React.FC = () => {
                     rel="noopener noreferrer"
                     aria-label={item.label}
                     title={item.label}
-                    whileHover={{
-                      y: -6,
-                      scale: 1.06,
-                    }}
-                    whileTap={{
-                      scale: 0.92,
-                    }}
+                    whileHover={{ y: -6, scale: 1.06 }}
+                    whileTap={{ scale: 0.92 }}
                     className="
                       flex
                       h-12
@@ -1355,27 +1166,23 @@ const Hero: React.FC = () => {
                 );
               })}
             </motion.div>
-
           </div>
         </div>
       </div>
 
       {/* BOTTOM BORDER */}
 
-      <div
-        className="
-          absolute
-          bottom-0
-          left-0
-          h-px
-          w-full
-          bg-gradient-to-r
-          from-transparent
-          via-blue-500/20
-          to-transparent
-        "
-      />
-
+      <div className="
+        absolute
+        bottom-0
+        left-0
+        h-px
+        w-full
+        bg-gradient-to-r
+        from-transparent
+        via-blue-500/20
+        to-transparent
+      " />
     </section>
   );
 };
