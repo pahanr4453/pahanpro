@@ -461,9 +461,6 @@ const Hero: React.FC = () => {
           lg:py-20
         "
       >
-        {/* CONTENT POSITIONING
-            Slightly lower to create space below navbar */}
-
         <div
           className="
             grid
@@ -783,7 +780,7 @@ const Hero: React.FC = () => {
 
           <div className="text-center lg:text-left">
 
-            {/* PREMIUM INTRO LABEL */}
+            {/* PREMIUM CONNECTED INTRO */}
 
             <motion.div
               initial={{ opacity: 0, y: 15 }}
@@ -793,50 +790,47 @@ const Hero: React.FC = () => {
                 duration: 0.7,
               }}
               className="
-                mb-5
+                mb-2
                 flex
                 items-center
                 justify-center
-                gap-3
+                gap-2.5
                 lg:justify-start
               "
             >
               <motion.span
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
+                initial={{ width: 0, opacity: 0 }}
+                animate={{ width: 25, opacity: 1 }}
                 transition={{
                   delay: 0.45,
                   duration: 0.7,
                 }}
                 className="
-                  h-[2px]
-                  w-9
-                  origin-left
+                  h-[1px]
                   rounded-full
                   bg-gradient-to-r
                   from-cyan-400
-                  to-blue-600
-                  shadow-[0_0_12px_rgba(34,211,238,0.7)]
-                  sm:w-12
+                  to-blue-500
+                  shadow-[0_0_10px_rgba(34,211,238,0.6)]
                 "
               />
 
               <span className="
                 text-[10px]
-                font-bold
+                font-semibold
                 uppercase
-                tracking-[0.32em]
+                tracking-[0.3em]
                 text-slate-400
-                sm:text-xs
-                sm:tracking-[0.4em]
+                sm:text-[11px]
+                sm:tracking-[0.38em]
               ">
                 Hello, I'm
               </span>
 
               <motion.span
                 animate={{
-                  opacity: [0.4, 1, 0.4],
-                  scale: [0.85, 1.15, 0.85],
+                  opacity: [0.5, 1, 0.5],
+                  scale: [0.9, 1.15, 0.9],
                 }}
                 transition={{
                   duration: 2.2,
@@ -847,12 +841,12 @@ const Hero: React.FC = () => {
                   w-1.5
                   rounded-full
                   bg-cyan-400
-                  shadow-[0_0_12px_rgba(34,211,238,0.9)]
+                  shadow-[0_0_10px_rgba(34,211,238,0.8)]
                 "
               />
             </motion.div>
 
-            {/* NAME */}
+            {/* PREMIUM TYPEWRITER NAME */}
 
             <motion.h1
               initial={{ opacity: 0, y: 25 }}
@@ -861,13 +855,17 @@ const Hero: React.FC = () => {
                 delay: 0.2,
                 duration: 0.8,
               }}
-              className="font-black tracking-[-0.055em]"
+              className="
+                font-black
+                tracking-[-0.055em]
+              "
             >
               <span className="
                 block
                 min-h-[58px]
+                whitespace-nowrap
                 text-5xl
-                leading-[1.05]
+                leading-[1.08]
                 sm:min-h-[70px]
                 sm:text-6xl
                 md:min-h-[85px]
@@ -879,26 +877,43 @@ const Hero: React.FC = () => {
                   bg-gradient-to-r
                   from-white
                   via-blue-100
+                  to-blue-300
+                  bg-clip-text
+                  text-transparent
+                  drop-shadow-[0_0_25px_rgba(59,130,246,0.12)]
+                ">
+                  {text.slice(0, 7)}
+                </span>
+
+                <span className="
+                  bg-gradient-to-r
+                  from-cyan-300
+                  via-sky-400
                   to-blue-500
                   bg-clip-text
                   text-transparent
-                  drop-shadow-[0_0_30px_rgba(59,130,246,0.12)]
+                  drop-shadow-[0_0_25px_rgba(34,211,238,0.15)]
                 ">
-                  {text}
+                  {text.slice(7)}
                 </span>
 
-                {!nameFinished && (
-                  <motion.span
-                    animate={{ opacity: [1, 0.2, 1] }}
-                    transition={{
-                      duration: 0.75,
-                      repeat: Infinity,
-                    }}
-                    className="ml-1 text-cyan-400"
-                  >
-                    _
-                  </motion.span>
-                )}
+                <motion.span
+                  animate={{ opacity: [1, 0.15, 1] }}
+                  transition={{
+                    duration: 0.85,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                  className="
+                    ml-1
+                    inline-block
+                    font-light
+                    text-cyan-400
+                    drop-shadow-[0_0_12px_rgba(34,211,238,0.8)]
+                  "
+                >
+                  |
+                </motion.span>
               </span>
             </motion.h1>
 
