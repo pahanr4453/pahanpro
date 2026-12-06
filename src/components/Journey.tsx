@@ -90,7 +90,7 @@ const Journey = () => {
       category: "Diploma",
       description:
         "Completed English language studies focused on improving communication, grammar, vocabulary, and practical English skills. Developed greater confidence in speaking, writing, and using English in everyday and academic environmentsybersecurity, and emerging technologies.",
-      icon: GraduationCap.
+      icon: GraduationCap,
       certificateUrl: null
     },
     {
