@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+
+import React, { useEffect, useState, useRef } from 'react';
 
 import {
   motion,
@@ -22,12 +23,14 @@ import {
   ArrowRight,
   ShieldCheck,
   Palette,
+  Zap,
 } from 'lucide-react';
 
 const Hero: React.FC = () => {
   // =========================================================
   // NAME TYPEWRITER
   // =========================================================
+
   const fullText = 'Senesh Pahan';
 
   const [text, setText] = useState('');
@@ -36,11 +39,13 @@ const Hero: React.FC = () => {
   // =========================================================
   // ROLE TYPEWRITER
   // =========================================================
+
   const roles = [
-    'Software Developer',
-    'Cyber Security Enthusiast',
+    'Digital Innovator',
     'Web Developer',
-    'UI/UX & Graphic Designer',
+    'Cybersecurity Enthusiast',
+    'Creative Technologist',
+    'UI/UX Designer',
   ];
 
   const [roleIndex, setRoleIndex] = useState(0);
@@ -50,6 +55,7 @@ const Hero: React.FC = () => {
   // =========================================================
   // TOUCH EFFECT
   // =========================================================
+
   const [touchRipple, setTouchRipple] = useState<{
     x: number;
     y: number;
@@ -58,9 +64,12 @@ const Hero: React.FC = () => {
 
   const [isTouching, setIsTouching] = useState(false);
 
+  const rippleTimeout = useRef<number | null>(null);
+
   // =========================================================
   // PARALLAX
   // =========================================================
+
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -79,8 +88,10 @@ const Hero: React.FC = () => {
   // =========================================================
   // NAME TYPING
   // =========================================================
+
   useEffect(() => {
     let currentIndex = 0;
+    let finishTimeout: number;
 
     const interval = window.setInterval(() => {
       if (currentIndex <= fullText.length) {
@@ -89,20 +100,22 @@ const Hero: React.FC = () => {
       } else {
         window.clearInterval(interval);
 
-        window.setTimeout(() => {
+        finishTimeout = window.setTimeout(() => {
           setNameFinished(true);
         }, 350);
       }
-    }, 110);
+    }, 105);
 
     return () => {
       window.clearInterval(interval);
+      window.clearTimeout(finishTimeout);
     };
   }, []);
 
   // =========================================================
   // ROLE TYPING
   // =========================================================
+
   useEffect(() => {
     if (!nameFinished) return;
 
@@ -113,7 +126,7 @@ const Hero: React.FC = () => {
     if (!isDeleting && roleText === currentRole) {
       timeout = window.setTimeout(() => {
         setIsDeleting(true);
-      }, 1500);
+      }, 1900);
 
       return () => window.clearTimeout(timeout);
     }
@@ -122,7 +135,7 @@ const Hero: React.FC = () => {
       timeout = window.setTimeout(() => {
         setIsDeleting(false);
         setRoleIndex((prev) => (prev + 1) % roles.length);
-      }, 250);
+      }, 300);
 
       return () => window.clearTimeout(timeout);
     }
@@ -130,34 +143,25 @@ const Hero: React.FC = () => {
     timeout = window.setTimeout(
       () => {
         if (!isDeleting) {
-          setRoleText(
-            currentRole.slice(0, roleText.length + 1)
-          );
+          setRoleText(currentRole.slice(0, roleText.length + 1));
         } else {
-          setRoleText(
-            currentRole.slice(0, roleText.length - 1)
-          );
+          setRoleText(currentRole.slice(0, roleText.length - 1));
         }
       },
-      isDeleting ? 42 : 82
+      isDeleting ? 35 : 75
     );
 
     return () => window.clearTimeout(timeout);
-  }, [
-    roleText,
-    isDeleting,
-    roleIndex,
-    nameFinished,
-  ]);
+  }, [roleText, isDeleting, roleIndex, nameFinished]);
 
   // =========================================================
   // MOUSE MOVE
   // =========================================================
+
   const handleMouseMove = (
     e: React.MouseEvent<HTMLElement>
   ) => {
-    const rect =
-      e.currentTarget.getBoundingClientRect();
+    const rect = e.currentTarget.getBoundingClientRect();
 
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -169,9 +173,15 @@ const Hero: React.FC = () => {
     mouseY.set((y - centerY) / 28);
   };
 
+  const resetParallax = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   // =========================================================
   // TOUCH START
   // =========================================================
+
   const handleTouchStart = (
     e: React.TouchEvent<HTMLElement>
   ) => {
@@ -179,11 +189,14 @@ const Hero: React.FC = () => {
 
     if (!touch) return;
 
-    const rect =
-      e.currentTarget.getBoundingClientRect();
+    const rect = e.currentTarget.getBoundingClientRect();
 
     const x = touch.clientX - rect.left;
     const y = touch.clientY - rect.top;
+
+    if (rippleTimeout.current) {
+      window.clearTimeout(rippleTimeout.current);
+    }
 
     setTouchRipple({
       x,
@@ -197,6 +210,7 @@ const Hero: React.FC = () => {
   // =========================================================
   // TOUCH MOVE
   // =========================================================
+
   const handleTouchMove = (
     e: React.TouchEvent<HTMLElement>
   ) => {
@@ -204,8 +218,7 @@ const Hero: React.FC = () => {
 
     if (!touch) return;
 
-    const rect =
-      e.currentTarget.getBoundingClientRect();
+    const rect = e.currentTarget.getBoundingClientRect();
 
     const x = touch.clientX - rect.left;
     const y = touch.clientY - rect.top;
@@ -222,39 +235,45 @@ const Hero: React.FC = () => {
   // =========================================================
   // TOUCH END
   // =========================================================
+
   const handleTouchEnd = () => {
     setIsTouching(false);
 
-    mouseX.set(0);
-    mouseY.set(0);
+    resetParallax();
 
-    window.setTimeout(() => {
+    rippleTimeout.current = window.setTimeout(() => {
       setTouchRipple(null);
-    }, 600);
+    }, 650);
   };
+
+  useEffect(() => {
+    return () => {
+      if (rippleTimeout.current) {
+        window.clearTimeout(rippleTimeout.current);
+      }
+    };
+  }, []);
 
   // =========================================================
   // SCROLL BUTTONS
   // =========================================================
+
   const scrollToProjects = () => {
-    document
-      .getElementById('portfolio')
-      ?.scrollIntoView({
-        behavior: 'smooth',
-      });
+    document.getElementById('portfolio')?.scrollIntoView({
+      behavior: 'smooth',
+    });
   };
 
   const scrollToContact = () => {
-    document
-      .getElementById('contact')
-      ?.scrollIntoView({
-        behavior: 'smooth',
-      });
+    document.getElementById('contact')?.scrollIntoView({
+      behavior: 'smooth',
+    });
   };
 
   // =========================================================
   // SOCIAL LINKS
   // =========================================================
+
   const socials = [
     {
       icon: Github,
@@ -287,10 +306,7 @@ const Hero: React.FC = () => {
     <section
       id="home"
       onMouseMove={handleMouseMove}
-      onMouseLeave={() => {
-        mouseX.set(0);
-        mouseY.set(0);
-      }}
+      onMouseLeave={resetParallax}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -309,9 +325,11 @@ const Hero: React.FC = () => {
       {/* =====================================================
           BACKGROUND
       ===================================================== */}
+
       <div className="pointer-events-none absolute inset-0">
 
-        {/* BLUE GLOW */}
+        {/* MAIN BLUE GLOW */}
+
         <motion.div
           style={{
             x: springX,
@@ -334,10 +352,11 @@ const Hero: React.FC = () => {
         />
 
         {/* CYAN GLOW */}
+
         <motion.div
           animate={{
             scale: [1, 1.1, 1],
-            opacity: [0.08, 0.14, 0.08],
+            opacity: [0.08, 0.16, 0.08],
           }}
           transition={{
             duration: 7,
@@ -357,6 +376,7 @@ const Hero: React.FC = () => {
         />
 
         {/* TECH ICONS */}
+
         <motion.div
           style={{
             x: springX,
@@ -365,73 +385,62 @@ const Hero: React.FC = () => {
           className="absolute inset-0"
         >
           <div className="absolute left-[7%] top-[13%] hidden sm:block">
-            <Code2
-              size={40}
-              className="text-blue-500/20"
-            />
+            <Code2 size={40} className="text-blue-500/20" />
           </div>
 
           <div className="absolute bottom-[18%] left-[8%] hidden lg:block">
-            <Terminal
-              size={34}
-              className="text-cyan-400/15"
-            />
+            <Terminal size={34} className="text-cyan-400/15" />
           </div>
 
           <div className="absolute right-[10%] top-[42%] hidden md:block">
-            <Cpu
-              size={46}
-              className="text-blue-400/15"
-            />
+            <Cpu size={46} className="text-blue-400/15" />
           </div>
 
           <div className="absolute bottom-[18%] right-[17%] hidden lg:block">
-            <Layout
-              size={33}
-              className="text-blue-300/15"
-            />
+            <Layout size={33} className="text-blue-300/15" />
           </div>
 
           <div className="absolute right-[26%] top-[23%] hidden xl:block">
-            <Monitor
-              size={30}
-              className="text-blue-400/10"
-            />
+            <Monitor size={30} className="text-blue-400/10" />
+          </div>
+
+          <div className="absolute left-[44%] bottom-[12%] hidden xl:block">
+            <Zap size={27} className="text-cyan-300/10" />
           </div>
         </motion.div>
 
         {/* PARTICLES */}
-        {[15, 28, 44, 63, 76].map(
-          (left, i) => (
-            <motion.span
-              key={i}
-              animate={{
-                opacity: [0.15, 0.7, 0.15],
-                scale: [1, 1.8, 1],
-                y: [0, -16, 0],
-              }}
-              transition={{
-                duration: 4 + i,
-                repeat: Infinity,
-                delay: i * 0.7,
-              }}
-              className="
-                absolute
-                h-1
-                w-1
-                rounded-full
-                bg-cyan-400
-                shadow-[0_0_12px_rgba(34,211,238,0.9)]
-              "
-              style={{
-                left: `${left}%`,
-                top: `${20 + ((i * 13) % 60)}%`,
-              }}
-            />
-          )
-        )}
+
+        {[15, 28, 44, 63, 76].map((left, i) => (
+          <motion.span
+            key={i}
+            animate={{
+              opacity: [0.15, 0.7, 0.15],
+              scale: [1, 1.8, 1],
+              y: [0, -16, 0],
+            }}
+            transition={{
+              duration: 4 + i,
+              repeat: Infinity,
+              delay: i * 0.7,
+            }}
+            className="
+              absolute
+              h-1
+              w-1
+              rounded-full
+              bg-cyan-400
+              shadow-[0_0_12px_rgba(34,211,238,0.9)]
+            "
+            style={{
+              left: `${left}%`,
+              top: `${20 + ((i * 13) % 60)}%`,
+            }}
+          />
+        ))}
 
         {/* MOBILE TOUCH GLOW */}
+
         <motion.div
           animate={{
             opacity: isTouching ? 1 : 0,
@@ -462,6 +471,7 @@ const Hero: React.FC = () => {
       {/* =====================================================
           TOUCH RIPPLE
       ===================================================== */}
+
       <AnimatePresence>
         {touchRipple && (
           <motion.div
@@ -505,6 +515,7 @@ const Hero: React.FC = () => {
       {/* =====================================================
           MAIN HERO
       ===================================================== */}
+
       <div
         className="
           relative
@@ -531,9 +542,11 @@ const Hero: React.FC = () => {
             lg:gap-20
           "
         >
+
           {/* =================================================
               PROFILE
           ================================================= */}
+
           <motion.div
             initial={{
               opacity: 0,
@@ -558,18 +571,18 @@ const Hero: React.FC = () => {
               lg:justify-start
             "
           >
-            {/* Mobile = normal flow
-                sm+ = floating badge */}
             <div className="relative flex flex-col items-center">
 
               {/* PHOTO AREA */}
+
               <div className="relative">
 
                 {/* PHOTO GLOW */}
+
                 <motion.div
                   animate={{
                     scale: [1, 1.06, 1],
-                    opacity: [0.16, 0.25, 0.16],
+                    opacity: [0.16, 0.28, 0.16],
                   }}
                   transition={{
                     duration: 4,
@@ -588,7 +601,8 @@ const Hero: React.FC = () => {
                   "
                 />
 
-                {/* ROTATING RING */}
+                {/* OUTER ORBIT */}
+
                 <motion.div
                   animate={{
                     rotate: 360,
@@ -608,7 +622,28 @@ const Hero: React.FC = () => {
                   "
                 />
 
+                {/* INNER ORBIT */}
+
+                <motion.div
+                  animate={{
+                    rotate: -360,
+                  }}
+                  transition={{
+                    duration: 48,
+                    repeat: Infinity,
+                    ease: 'linear',
+                  }}
+                  className="
+                    absolute
+                    inset-[-7px]
+                    rounded-full
+                    border
+                    border-cyan-400/[0.08]
+                  "
+                />
+
                 {/* PROFILE IMAGE */}
+
                 <div
                   className="
                     relative
@@ -640,6 +675,7 @@ const Hero: React.FC = () => {
                 </div>
 
                 {/* SPARKLE */}
+
                 <motion.div
                   animate={{
                     y: [0, -7, 0],
@@ -664,11 +700,11 @@ const Hero: React.FC = () => {
                     "
                   />
                 </motion.div>
+
               </div>
 
-              {/* =================================================
-                  CREATIVE TECHNOLOGIST BADGE
-              ================================================= */}
+              {/* CREATIVE TECHNOLOGIST BADGE */}
+
               <motion.div
                 initial={{
                   opacity: 0,
@@ -695,14 +731,11 @@ const Hero: React.FC = () => {
                   mx-auto
                   mt-5
                   w-[min(90vw,315px)]
-
                   sm:absolute
                   sm:-bottom-10
-                  sm:left-auto
                   sm:right-[-55px]
                   sm:mt-0
                   sm:w-auto
-
                   lg:-right-16
                 "
               >
@@ -722,14 +755,15 @@ const Hero: React.FC = () => {
                     py-3
                     shadow-[0_18px_55px_rgba(0,0,0,0.55)]
                     backdrop-blur-2xl
-
                     sm:min-w-[295px]
                     sm:gap-4
                     sm:px-4
                     sm:py-3.5
                   "
                 >
+
                   {/* BACKGROUND GLOW */}
+
                   <div
                     className="
                       pointer-events-none
@@ -746,6 +780,7 @@ const Hero: React.FC = () => {
                   />
 
                   {/* ICONS */}
+
                   <div
                     className="
                       relative
@@ -757,7 +792,7 @@ const Hero: React.FC = () => {
                       sm:gap-1.5
                     "
                   >
-                    {/* DESIGN */}
+
                     <motion.div
                       whileHover={{
                         y: -2,
@@ -781,7 +816,6 @@ const Hero: React.FC = () => {
                       <Palette size={15} />
                     </motion.div>
 
-                    {/* CODE */}
                     <motion.div
                       whileHover={{
                         y: -2,
@@ -805,7 +839,6 @@ const Hero: React.FC = () => {
                       <Code2 size={15} />
                     </motion.div>
 
-                    {/* SECURITY */}
                     <motion.div
                       whileHover={{
                         y: -2,
@@ -828,9 +861,11 @@ const Hero: React.FC = () => {
                     >
                       <ShieldCheck size={15} />
                     </motion.div>
+
                   </div>
 
                   {/* BADGE TEXT */}
+
                   <div
                     className="
                       relative
@@ -867,13 +902,9 @@ const Hero: React.FC = () => {
                       "
                     >
                       Design
-                      <span className="mx-1 text-blue-500/50">
-                        •
-                      </span>
+                      <span className="mx-1 text-blue-500/50">•</span>
                       Code
-                      <span className="mx-1 text-blue-500/50">
-                        •
-                      </span>
+                      <span className="mx-1 text-blue-500/50">•</span>
                       Security
                     </p>
 
@@ -891,10 +922,7 @@ const Hero: React.FC = () => {
                       "
                     >
                       Founder
-                      <span className="mx-1.5 text-blue-500/40">
-                        •
-                      </span>
-
+                      <span className="mx-1.5 text-blue-500/40">•</span>
                       <span className="text-slate-400">
                         SP Digital Forge
                       </span>
@@ -902,6 +930,7 @@ const Hero: React.FC = () => {
                   </div>
 
                   {/* PREMIUM SHINE */}
+
                   <motion.div
                     animate={{
                       x: [-100, 360],
@@ -923,17 +952,21 @@ const Hero: React.FC = () => {
                       blur-md
                     "
                   />
+
                 </div>
               </motion.div>
+
             </div>
           </motion.div>
 
           {/* =================================================
               HERO TEXT
           ================================================= */}
+
           <div className="text-center lg:text-left">
 
-            {/* I'M */}
+            {/* INTRO */}
+
             <motion.div
               initial={{
                 opacity: 0,
@@ -961,6 +994,7 @@ const Hero: React.FC = () => {
             </motion.div>
 
             {/* NAME */}
+
             <motion.h1
               initial={{
                 opacity: 0,
@@ -974,10 +1008,7 @@ const Hero: React.FC = () => {
                 delay: 0.2,
                 duration: 0.8,
               }}
-              className="
-                font-black
-                tracking-[-0.055em]
-              "
+              className="font-black tracking-[-0.055em]"
             >
               <span
                 className="
@@ -985,13 +1016,10 @@ const Hero: React.FC = () => {
                   min-h-[58px]
                   text-5xl
                   leading-[0.95]
-
                   sm:min-h-[70px]
                   sm:text-6xl
-
                   md:min-h-[85px]
                   md:text-7xl
-
                   lg:min-h-[100px]
                   lg:text-[6.2rem]
                 "
@@ -1027,6 +1055,7 @@ const Hero: React.FC = () => {
             </motion.h1>
 
             {/* ROLE TYPEWRITER */}
+
             <motion.div
               initial={{
                 opacity: 0,
@@ -1075,11 +1104,7 @@ const Hero: React.FC = () => {
                       duration: 0.8,
                       repeat: Infinity,
                     }}
-                    className="
-                      ml-1
-                      inline-block
-                      text-cyan-300
-                    "
+                    className="ml-1 inline-block text-cyan-300"
                   >
                     |
                   </motion.span>
@@ -1088,6 +1113,7 @@ const Hero: React.FC = () => {
             </motion.div>
 
             {/* DESCRIPTION */}
+
             <motion.p
               initial={{
                 opacity: 0,
@@ -1126,15 +1152,15 @@ const Hero: React.FC = () => {
                   underline-offset-8
                 "
               >
-                modern digital experiences
+                meaningful digital experiences
               </span>{' '}
-              through software development,
-              web technologies, automation
-              and a growing focus on cyber
-              security.
+              through technology, creative problem-solving,
+              and modern software solutions — with a passion
+              for innovation and cybersecurity.
             </motion.p>
 
             {/* BUTTONS */}
+
             <motion.div
               initial={{
                 opacity: 0,
@@ -1158,7 +1184,9 @@ const Hero: React.FC = () => {
                 lg:justify-start
               "
             >
+
               {/* VIEW WORK */}
+
               <motion.button
                 whileHover={{
                   y: -3,
@@ -1205,6 +1233,7 @@ const Hero: React.FC = () => {
               </motion.button>
 
               {/* LET'S TALK */}
+
               <motion.button
                 whileHover={{
                   y: -3,
@@ -1239,7 +1268,7 @@ const Hero: React.FC = () => {
                   hover:bg-blue-500/10
                 "
               >
-                Let&apos;s Talk
+                Let's Talk
 
                 <Mail
                   size={17}
@@ -1251,9 +1280,11 @@ const Hero: React.FC = () => {
                   "
                 />
               </motion.button>
+
             </motion.div>
 
             {/* SOCIALS */}
+
             <motion.div
               initial={{
                 opacity: 0,
@@ -1314,6 +1345,7 @@ const Hero: React.FC = () => {
                       hover:border-blue-400/50
                       hover:bg-blue-500/10
                       hover:text-white
+                      hover:shadow-[0_8px_25px_rgba(37,99,235,0.15)]
                       sm:h-14
                       sm:w-14
                     "
@@ -1323,11 +1355,13 @@ const Hero: React.FC = () => {
                 );
               })}
             </motion.div>
+
           </div>
         </div>
       </div>
 
       {/* BOTTOM BORDER */}
+
       <div
         className="
           absolute
@@ -1341,6 +1375,7 @@ const Hero: React.FC = () => {
           to-transparent
         "
       />
+
     </section>
   );
 };
