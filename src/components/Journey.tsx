@@ -74,6 +74,26 @@ const Journey = () => {
       certificateUrl: null
     },
     {
+      title: "Higher Education",
+      institution: "Sri Lanka Institute of Information Technology",
+      duration: "Present",
+      category: "HIGHER EDUCATION",
+      description:
+        "Aspiring to pursue a BSc (Hons) in Information Technology special.",
+      icon: BookOpen
+      certificateUrl: null
+    },
+    {
+      title: "English Diploma",
+      institution: "British Way English Accadamy",
+      duration: "2026",
+      category: "Diploma",
+      description:
+        "Completed English language studies focused on improving communication, grammar, vocabulary, and practical English skills. Developed greater confidence in speaking, writing, and using English in everyday and academic environmentsybersecurity, and emerging technologies.",
+      icon: GraduationCap.
+      certificateUrl: null
+    },
+    {
       title: "C Programming Certification",
       institution: "DP Education IT Campus",
       duration: "May 2026",
@@ -111,15 +131,7 @@ const Journey = () => {
         "Developing English communication, professional language skills, and mathematical problem-solving abilities through structured learning.",
       icon: ShieldCheck
     },
-    {
-      title: "Higher Education",
-      institution: "Sri Lanka Institute of Information Technology",
-      duration: "Expected",
-      category: "FUTURE EDUCATION",
-      description:
-        "Aspiring to pursue a BSc (Hons) in Information Technology, developing advanced knowledge in software development, networking, cybersecurity, and emerging technologies.",
-      icon: BookOpen
-    }
+    
   ];
 
   /* =========================================
