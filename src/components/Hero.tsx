@@ -461,10 +461,16 @@ const Hero: React.FC = () => {
           lg:py-20
         "
       >
+        {/* CONTENT POSITIONING
+            Slightly lower to create space below navbar */}
+
         <div
           className="
             grid
             w-full
+            translate-y-7
+            sm:translate-y-9
+            lg:translate-y-12
             grid-cols-1
             items-center
             gap-16
