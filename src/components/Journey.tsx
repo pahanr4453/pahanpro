@@ -32,6 +32,15 @@ const Journey = () => {
       certificateUrl: "/Certificate.pdf"
     },
     {
+      title: "Basic and Structure Of Java Programming",
+      institution: "Alison",
+      duration: "December 2026",
+      description:
+        "Successfully completed foundational training in Java programming, mastering basic syntax, program structure, and essential programming concepts. Certified by Alison..",
+      icon: <Award className="text-cyan-400" />,
+      certificateUrl: "/Certificate.pdf"
+    },
+    {
       title: "Graphic Design & UI/UX",
       institution: "Self-Mastery & Coursework",
       duration: "Skill Acquired",
