@@ -76,20 +76,20 @@ const Journey = () => {
     {
       title: "Higher Education",
       institution: "Sri Lanka Institute of Information Technology",
-      duration: "Present",
+      duration: "Future Goal",
       category: "HIGHER EDUCATION",
       description:
-        "Aspiring to pursue a BSc (Hons) in Information Technology special.",
-      icon: BookOpen
+        "Aspiring to pursue a BSc (Hons) in Information Technology, with a strong interest in software development, cybersecurity, and emerging technologies.",
+      icon: BookOpen,
       certificateUrl: null
     },
     {
       title: "English Diploma",
-      institution: "British Way English Accadamy",
+      institution: "British Way English Academy",
       duration: "2026",
-      category: "Diploma",
+      category: "DIPLOMA",
       description:
-        "Completed English language studies focused on improving communication, grammar, vocabulary, and practical English skills. Developed greater confidence in speaking, writing, and using English in everyday and academic environmentsybersecurity, and emerging technologies.",
+        "Completed English language studies focused on improving communication, grammar, vocabulary, and practical English skills. Developed greater confidence in speaking, writing, and using English in everyday and academic environments.",
       icon: GraduationCap,
       certificateUrl: null
     },
@@ -120,7 +120,8 @@ const Journey = () => {
       category: "CREATIVE SKILLS",
       description:
         "Developing practical skills in visual communication, user interface design, layout composition, branding, and modern digital aesthetics.",
-      icon: Palette
+      icon: Palette,
+      certificateUrl: null
     },
     {
       title: "Professional Communication & Skills",
@@ -129,9 +130,9 @@ const Journey = () => {
       category: "SKILL DEVELOPMENT",
       description:
         "Developing English communication, professional language skills, and mathematical problem-solving abilities through structured learning.",
-      icon: ShieldCheck
-    },
-    
+      icon: ShieldCheck,
+      certificateUrl: null
+    }
   ];
 
   /* =========================================
@@ -220,7 +221,6 @@ const Journey = () => {
         lg:py-32
       "
     >
-
       {/* =====================================
           BACKGROUND EFFECTS
       ===================================== */}
@@ -228,11 +228,15 @@ const Journey = () => {
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
 
         <motion.div
-          animate={reduceMotion ? {} : {
-            x: [0, 100, -40, 0],
-            y: [0, 60, 120, 0],
-            scale: [1, 1.2, 0.9, 1]
-          }}
+          animate={
+            reduceMotion
+              ? {}
+              : {
+                  x: [0, 100, -40, 0],
+                  y: [0, 60, 120, 0],
+                  scale: [1, 1.2, 0.9, 1]
+                }
+          }
           transition={{
             duration: 24,
             repeat: Infinity,
@@ -247,11 +251,15 @@ const Journey = () => {
         />
 
         <motion.div
-          animate={reduceMotion ? {} : {
-            x: [0, -80, 40, 0],
-            y: [0, -50, 70, 0],
-            scale: [1, 0.85, 1.15, 1]
-          }}
+          animate={
+            reduceMotion
+              ? {}
+              : {
+                  x: [0, -80, 40, 0],
+                  y: [0, -50, 70, 0],
+                  scale: [1, 0.85, 1.15, 1]
+                }
+          }
           transition={{
             duration: 29,
             repeat: Infinity,
@@ -266,10 +274,14 @@ const Journey = () => {
         />
 
         <motion.div
-          animate={reduceMotion ? {} : {
-            x: [0, 70, -50, 0],
-            y: [0, 80, -30, 0]
-          }}
+          animate={
+            reduceMotion
+              ? {}
+              : {
+                  x: [0, 70, -50, 0],
+                  y: [0, 80, -30, 0]
+                }
+          }
           transition={{
             duration: 32,
             repeat: Infinity,
@@ -283,22 +295,28 @@ const Journey = () => {
           "
         />
 
-        <div className="
-          absolute inset-0
-          bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)]
-          bg-[size:70px_70px]
-          opacity-30
-        " />
+        <div
+          className="
+            absolute inset-0
+            bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)]
+            bg-[size:70px_70px]
+            opacity-30
+          "
+        />
 
         {[...Array(18)].map((_, i) => (
           <motion.div
             key={i}
-            animate={reduceMotion ? {} : {
-              y: [0, -35 - (i % 4) * 10, 0],
-              x: [0, i % 2 === 0 ? 15 : -15, 0],
-              opacity: [0.08, 0.65, 0.08],
-              scale: [0.7, 1.3, 0.7]
-            }}
+            animate={
+              reduceMotion
+                ? {}
+                : {
+                    y: [0, -35 - (i % 4) * 10, 0],
+                    x: [0, i % 2 === 0 ? 15 : -15, 0],
+                    opacity: [0.08, 0.65, 0.08],
+                    scale: [0.7, 1.3, 0.7]
+                  }
+            }
             transition={{
               duration: 8 + (i % 5) * 2,
               repeat: Infinity,
@@ -330,12 +348,13 @@ const Journey = () => {
             MAIN HEADER
         ===================================== */}
 
-        <div className="
-          mb-20 flex flex-col
-          items-center text-center
-          lg:mb-28
-        ">
-
+        <div
+          className="
+            mb-20 flex flex-col
+            items-center text-center
+            lg:mb-28
+          "
+        >
           <motion.div
             {...motionProps()}
             className="
@@ -347,12 +366,15 @@ const Journey = () => {
               backdrop-blur-xl
             "
           >
-
             <motion.span
-              animate={reduceMotion ? {} : {
-                scale: [1, 1.5, 1],
-                opacity: [1, 0.5, 1]
-              }}
+              animate={
+                reduceMotion
+                  ? {}
+                  : {
+                      scale: [1, 1.5, 1],
+                      opacity: [1, 0.5, 1]
+                    }
+              }
               transition={{
                 duration: 2,
                 repeat: Infinity
@@ -364,16 +386,17 @@ const Journey = () => {
               "
             />
 
-            <span className="
-              text-[9px] font-black uppercase
-              tracking-[0.32em] text-cyan-300
-              sm:text-[10px]
-            ">
+            <span
+              className="
+                text-[9px] font-black uppercase
+                tracking-[0.32em] text-cyan-300
+                sm:text-[10px]
+              "
+            >
               My Journey · My Evolution
             </span>
 
             <Sparkles size={13} className="text-cyan-400" />
-
           </motion.div>
 
           <motion.h2
@@ -386,16 +409,16 @@ const Journey = () => {
             "
           >
             STORY &{" "}
-
-            <span className="
-              bg-gradient-to-r
-              from-blue-400 via-cyan-300
-              to-purple-500
-              bg-clip-text italic text-transparent
-            ">
+            <span
+              className="
+                bg-gradient-to-r
+                from-blue-400 via-cyan-300
+                to-purple-500
+                bg-clip-text italic text-transparent
+              "
+            >
               ACHIEVEMENTS
             </span>
-
           </motion.h2>
 
           <motion.p
@@ -411,14 +434,20 @@ const Journey = () => {
             and the constant pursuit of excellence.
           </motion.p>
 
-          <div className="
-            relative mt-9 h-[2px] w-32
-            overflow-hidden rounded-full bg-white/10
-          ">
+          <div
+            className="
+              relative mt-9 h-[2px] w-32
+              overflow-hidden rounded-full bg-white/10
+            "
+          >
             <motion.div
-              animate={reduceMotion ? {} : {
-                x: [-130, 130]
-              }}
+              animate={
+                reduceMotion
+                  ? {}
+                  : {
+                      x: [-130, 130]
+                    }
+              }
               transition={{
                 duration: 3,
                 repeat: Infinity,
@@ -432,18 +461,19 @@ const Journey = () => {
               "
             />
           </div>
-
         </div>
 
         {/* =====================================
             CONTENT GRID
         ===================================== */}
 
-        <div className="
-          grid items-start gap-16
-          lg:grid-cols-[1.08fr_0.92fr]
-          lg:gap-20
-        ">
+        <div
+          className="
+            grid items-start gap-16
+            lg:grid-cols-[1.08fr_0.92fr]
+            lg:gap-20
+          "
+        >
 
           {/* =====================================
               ACADEMIC JOURNEY
@@ -451,19 +481,23 @@ const Journey = () => {
 
           <div className="relative min-w-0">
 
-            <div className="
-              pointer-events-none absolute
-              -left-20 top-20 -z-10
-              h-72 w-72 rounded-full
-              bg-blue-500/[0.07] blur-[100px]
-            " />
+            <div
+              className="
+                pointer-events-none absolute
+                -left-20 top-20 -z-10
+                h-72 w-72 rounded-full
+                bg-blue-500/[0.07] blur-[100px]
+              "
+            />
 
-            <div className="
-              pointer-events-none absolute
-              -right-16 bottom-20 -z-10
-              h-64 w-64 rounded-full
-              bg-purple-500/[0.07] blur-[100px]
-            " />
+            <div
+              className="
+                pointer-events-none absolute
+                -right-16 bottom-20 -z-10
+                h-64 w-64 rounded-full
+                bg-purple-500/[0.07] blur-[100px]
+              "
+            />
 
             {/* ACADEMIC HEADER */}
 
@@ -471,7 +505,6 @@ const Journey = () => {
               {...motionProps()}
               className="relative mb-12"
             >
-
               <div className="flex items-center gap-4">
 
                 <motion.div
@@ -493,9 +526,13 @@ const Journey = () => {
                   "
                 >
                   <motion.div
-                    animate={reduceMotion ? {} : {
-                      rotate: 360
-                    }}
+                    animate={
+                      reduceMotion
+                        ? {}
+                        : {
+                            rotate: 360
+                          }
+                    }
                     transition={{
                       duration: 18,
                       repeat: Infinity,
@@ -511,18 +548,17 @@ const Journey = () => {
                     size={27}
                     className="relative z-10 text-cyan-300"
                   />
-
                 </motion.div>
 
                 <div className="min-w-0 flex-1">
 
-                  <div className="
-                    mb-1.5 flex items-center gap-2
-                  ">
-                    <span className="
-                      text-[8px] font-black uppercase
-                      tracking-[0.32em] text-cyan-400
-                    ">
+                  <div className="mb-1.5 flex items-center gap-2">
+                    <span
+                      className="
+                        text-[8px] font-black uppercase
+                        tracking-[0.32em] text-cyan-400
+                      "
+                    >
                       Knowledge & Growth
                     </span>
 
@@ -534,45 +570,55 @@ const Journey = () => {
                     />
                   </div>
 
-                  <h3 className="
-                    text-lg font-black uppercase
-                    tracking-[0.10em] text-white
-                    sm:text-xl md:text-2xl
-                  ">
+                  <h3
+                    className="
+                      text-lg font-black uppercase
+                      tracking-[0.10em] text-white
+                      sm:text-xl md:text-2xl
+                    "
+                  >
                     Academic Journey
                   </h3>
 
-                  <p className="
-                    mt-1 text-[9px] font-bold
-                    uppercase tracking-[0.17em]
-                    text-slate-500
-                  ">
+                  <p
+                    className="
+                      mt-1 text-[9px] font-bold
+                      uppercase tracking-[0.17em]
+                      text-slate-500
+                    "
+                  >
                     Education & Qualifications
                   </p>
-
                 </div>
-
               </div>
 
-              <p className="
-                mt-7 max-w-lg text-xs
-                font-medium leading-7
-                text-slate-400 sm:text-[13px]
-              ">
+              <p
+                className="
+                  mt-7 max-w-lg text-xs
+                  font-medium leading-7
+                  text-slate-400 sm:text-[13px]
+                "
+              >
                 A continuous journey of learning, discovery, and personal
                 development. Every qualification represents a milestone
                 in building knowledge, strengthening skills, and preparing
                 for the opportunities of tomorrow.
               </p>
 
-              <div className="
-                relative mt-7 h-px w-full
-                overflow-hidden bg-white/[0.08]
-              ">
+              <div
+                className="
+                  relative mt-7 h-px w-full
+                  overflow-hidden bg-white/[0.08]
+                "
+              >
                 <motion.div
-                  animate={reduceMotion ? {} : {
-                    x: ["-100%", "300%"]
-                  }}
+                  animate={
+                    reduceMotion
+                      ? {}
+                      : {
+                          x: ["-100%", "300%"]
+                        }
+                  }
                   transition={{
                     duration: 4,
                     repeat: Infinity,
@@ -586,17 +632,17 @@ const Journey = () => {
                   "
                 />
               </div>
-
             </motion.div>
 
             {/* ACADEMIC TIMELINE */}
 
-            <div className="
-              relative ml-3 border-l
-              border-cyan-400/20
-              pl-7 sm:ml-5 sm:pl-10
-            ">
-
+            <div
+              className="
+                relative ml-3 border-l
+                border-cyan-400/20
+                pl-7 sm:ml-5 sm:pl-10
+              "
+            >
               <motion.div
                 initial={{ height: 0 }}
                 whileInView={{ height: "100%" }}
@@ -616,7 +662,6 @@ const Journey = () => {
               />
 
               <AnimatePresence initial={false}>
-
                 {visibleEducation.map((item, index) => {
                   const Icon = item.icon;
 
@@ -640,7 +685,7 @@ const Journey = () => {
                       }}
                       transition={{
                         duration: 0.7,
-                        delay: index * 0.10,
+                        delay: index * 0.1,
                         ease: [0.22, 1, 0.36, 1]
                       }}
                       className="group relative pb-9 last:pb-0"
@@ -661,10 +706,12 @@ const Journey = () => {
                           sm:-left-[48px]
                         "
                       >
-                        <span className="
-                          h-1.5 w-1.5 rounded-full
-                          bg-cyan-300
-                        " />
+                        <span
+                          className="
+                            h-1.5 w-1.5 rounded-full
+                            bg-cyan-300
+                          "
+                        />
                       </motion.div>
 
                       {/* PREMIUM CARD */}
@@ -696,15 +743,16 @@ const Journey = () => {
                           sm:p-6
                         "
                       >
-
-                        <div className="
-                          absolute inset-x-8 top-0
-                          h-px
-                          bg-gradient-to-r
-                          from-transparent
-                          via-cyan-300/60
-                          to-transparent
-                        " />
+                        <div
+                          className="
+                            absolute inset-x-8 top-0
+                            h-px
+                            bg-gradient-to-r
+                            from-transparent
+                            via-cyan-300/60
+                            to-transparent
+                          "
+                        />
 
                         <motion.div
                           initial={{ opacity: 0 }}
@@ -734,55 +782,64 @@ const Journey = () => {
 
                           {/* TOP INFORMATION */}
 
-                          <div className="
-                            mb-6 flex flex-wrap
-                            items-center justify-between gap-3
-                          ">
-
+                          <div
+                            className="
+                              mb-6 flex flex-wrap
+                              items-center justify-between gap-3
+                            "
+                          >
                             <div className="flex items-center gap-2">
 
-                              <span className="
-                                rounded-full border
-                                border-cyan-400/25
-                                bg-cyan-400/[0.08]
-                                px-3 py-1.5
-                                text-[8px] font-black
-                                uppercase tracking-[0.18em]
-                                text-cyan-300
-                              ">
+                              <span
+                                className="
+                                  rounded-full border
+                                  border-cyan-400/25
+                                  bg-cyan-400/[0.08]
+                                  px-3 py-1.5
+                                  text-[8px] font-black
+                                  uppercase tracking-[0.18em]
+                                  text-cyan-300
+                                "
+                              >
                                 {item.category}
                               </span>
 
-                              <span className="
-                                text-[8px] font-black
-                                tracking-widest text-slate-600
-                              ">
-                                0{index + 1}
+                              <span
+                                className="
+                                  text-[8px] font-black
+                                  tracking-widest text-slate-600
+                                "
+                              >
+                                {String(index + 1).padStart(2, "0")}
                               </span>
-
                             </div>
 
-                            <div className="
-                              flex items-center gap-2
-                              rounded-full border
-                              border-white/[0.07]
-                              bg-white/[0.03]
-                              px-3 py-1.5
-                            ">
-                              <span className="
-                                h-1.5 w-1.5 rounded-full
-                                bg-cyan-400
-                                shadow-[0_0_8px_rgba(34,211,238,0.7)]
-                              " />
+                            <div
+                              className="
+                                flex items-center gap-2
+                                rounded-full border
+                                border-white/[0.07]
+                                bg-white/[0.03]
+                                px-3 py-1.5
+                              "
+                            >
+                              <span
+                                className="
+                                  h-1.5 w-1.5 rounded-full
+                                  bg-cyan-400
+                                  shadow-[0_0_8px_rgba(34,211,238,0.7)]
+                                "
+                              />
 
-                              <span className="
-                                text-[8px] font-bold
-                                tracking-wider text-slate-400
-                              ">
+                              <span
+                                className="
+                                  text-[8px] font-bold
+                                  tracking-wider text-slate-400
+                                "
+                              >
                                 {item.duration}
                               </span>
                             </div>
-
                           </div>
 
                           {/* TITLE */}
@@ -821,80 +878,89 @@ const Journey = () => {
 
                             <div className="min-w-0 flex-1">
 
-                              <h4 className="
-                                text-base font-black
-                                leading-snug tracking-tight
-                                text-white
-                                transition-colors duration-300
-                                group-hover:text-cyan-200
-                                sm:text-lg
-                              ">
+                              <h4
+                                className="
+                                  text-base font-black
+                                  leading-snug tracking-tight
+                                  text-white
+                                  transition-colors duration-300
+                                  group-hover:text-cyan-200
+                                  sm:text-lg
+                                "
+                              >
                                 {item.title}
                               </h4>
 
-                              <div className="
-                                mt-2 flex items-start gap-2
-                              ">
-                                <div className="
-                                  mt-0.5 h-3.5 w-[2px]
-                                  flex-shrink-0 rounded-full
-                                  bg-cyan-400/50
-                                " />
+                              <div className="mt-2 flex items-start gap-2">
 
-                                <p className="
-                                  text-[9px] font-bold
-                                  uppercase leading-relaxed
-                                  tracking-[0.12em]
-                                  text-slate-400 sm:text-[10px]
-                                ">
+                                <div
+                                  className="
+                                    mt-0.5 h-3.5 w-[2px]
+                                    flex-shrink-0 rounded-full
+                                    bg-cyan-400/50
+                                  "
+                                />
+
+                                <p
+                                  className="
+                                    text-[9px] font-bold
+                                    uppercase leading-relaxed
+                                    tracking-[0.12em]
+                                    text-slate-400 sm:text-[10px]
+                                  "
+                                >
                                   {item.institution}
                                 </p>
                               </div>
-
                             </div>
-
                           </div>
 
                           {/* DIVIDER */}
 
-                          <div className="
-                            my-6 h-px w-full
-                            bg-gradient-to-r
-                            from-cyan-400/25
-                            via-white/[0.07]
-                            to-transparent
-                          " />
+                          <div
+                            className="
+                              my-6 h-px w-full
+                              bg-gradient-to-r
+                              from-cyan-400/25
+                              via-white/[0.07]
+                              to-transparent
+                            "
+                          />
 
                           {/* DESCRIPTION */}
 
                           <div className="relative">
 
-                            <span className="
-                              absolute -left-1 -top-3
-                              text-2xl font-serif
-                              text-cyan-400/30
-                            ">
+                            <span
+                              className="
+                                absolute -left-1 -top-3
+                                text-2xl font-serif
+                                text-cyan-400/30
+                              "
+                            >
                               “
                             </span>
 
-                            <p className="
-                              pl-4 text-xs font-medium
-                              leading-7 text-slate-400
-                              sm:text-[13px]
-                            ">
+                            <p
+                              className="
+                                pl-4 text-xs font-medium
+                                leading-7 text-slate-400
+                                sm:text-[13px]
+                              "
+                            >
                               {item.description}
                             </p>
-
                           </div>
 
                           {/* CERTIFICATE BUTTON */}
 
                           {item.certificateUrl && (
-                            <div className="
-                              mt-6 border-t
-                              border-white/[0.06] pt-5
-                            ">
-
+                            <div
+                              className="
+                                mt-6 border-t
+                                border-white/[0.06] pt-5
+                              "
+                            >
                               <motion.a
                                 href={item.certificateUrl}
                                 target="_blank"
@@ -935,30 +1001,26 @@ const Journey = () => {
                                   "
                                 />
                               </motion.a>
-
                             </div>
                           )}
-
                         </div>
 
-                        <div className="
-                          pointer-events-none
-                          absolute bottom-0 right-0
-                          h-20 w-20
-                          rounded-tl-full
-                          border-l border-t
-                          border-cyan-400/[0.06]
-                          bg-cyan-400/[0.02]
-                        " />
-
+                        <div
+                          className="
+                            pointer-events-none
+                            absolute bottom-0 right-0
+                            h-20 w-20
+                            rounded-tl-full
+                            border-l border-t
+                            border-cyan-400/[0.06]
+                            bg-cyan-400/[0.02]
+                          "
+                        />
                       </motion.div>
-
                     </motion.div>
                   );
                 })}
-
               </AnimatePresence>
-
             </div>
 
             {/* VIEW MORE */}
@@ -967,7 +1029,6 @@ const Journey = () => {
               {...motionProps(0.1)}
               className="ml-3 mt-10 sm:ml-5"
             >
-
               <motion.button
                 type="button"
                 whileHover={{
@@ -996,11 +1057,14 @@ const Journey = () => {
                   hover:shadow-[0_0_30px_rgba(34,211,238,0.12)]
                 "
               >
-
                 <motion.span
-                  animate={reduceMotion ? {} : {
-                    x: ["-150%", "250%"]
-                  }}
+                  animate={
+                    reduceMotion
+                      ? {}
+                      : {
+                          x: ["-150%", "250%"]
+                        }
+                  }
                   transition={{
                     duration: 4,
                     repeat: Infinity,
@@ -1035,20 +1099,19 @@ const Journey = () => {
                     }
                   `}
                 />
-
               </motion.button>
 
-              <p className="
-                mt-4 text-center
-                text-[8px] font-bold
-                uppercase tracking-[0.2em]
-                text-slate-600
-              ">
+              <p
+                className="
+                  mt-4 text-center
+                  text-[8px] font-bold
+                  uppercase tracking-[0.2em]
+                  text-slate-600
+                "
+              >
                 Every milestone is part of the journey
               </p>
-
             </motion.div>
-
           </div>
 
           {/* =====================================
@@ -1060,12 +1123,10 @@ const Journey = () => {
             {/* SPORTS */}
 
             <div>
-
               <motion.div
                 {...motionProps()}
                 className="mb-9 flex items-center gap-4"
               >
-
                 <motion.div
                   whileHover={{ rotate: -10, scale: 1.1 }}
                   className="
@@ -1081,28 +1142,33 @@ const Journey = () => {
                 </motion.div>
 
                 <div>
-                  <h3 className="
-                    text-lg font-black uppercase
-                    tracking-wider text-white sm:text-xl
-                  ">
+                  <h3
+                    className="
+                      text-lg font-black uppercase
+                      tracking-wider text-white sm:text-xl
+                    "
+                  >
                     Sports & Activities
                   </h3>
 
-                  <p className="
-                    mt-1 text-[9px] font-bold
-                    uppercase tracking-[0.2em]
-                    text-slate-500
-                  ">
+                  <p
+                    className="
+                      mt-1 text-[9px] font-bold
+                      uppercase tracking-[0.2em]
+                      text-slate-500
+                    "
+                  >
                     Beyond Academics
                   </p>
                 </div>
 
-                <div className="
-                  h-px flex-grow
-                  bg-gradient-to-r
-                  from-yellow-400/40 to-transparent
-                " />
-
+                <div
+                  className="
+                    h-px flex-grow
+                    bg-gradient-to-r
+                    from-yellow-400/40 to-transparent
+                  "
+                />
               </motion.div>
 
               <motion.div
@@ -1115,7 +1181,6 @@ const Journey = () => {
                   sm:grid-cols-3 sm:gap-4
                 "
               >
-
                 {sports.map((sport, i) => (
                   <motion.div
                     key={sport.name}
@@ -1143,7 +1208,6 @@ const Journey = () => {
                       boxShadow: "0 10px 35px rgba(0,0,0,0.12)"
                     }}
                   >
-
                     <motion.div
                       initial={{ opacity: 0 }}
                       whileHover={{ opacity: 1 }}
@@ -1157,9 +1221,13 @@ const Journey = () => {
                     />
 
                     <motion.span
-                      animate={reduceMotion ? {} : {
-                        y: [0, -5, 0]
-                      }}
+                      animate={
+                        reduceMotion
+                          ? {}
+                          : {
+                              y: [0, -5, 0]
+                            }
+                      }
                       transition={{
                         duration: 3 + i * 0.3,
                         repeat: Infinity,
@@ -1178,15 +1246,17 @@ const Journey = () => {
                       {sport.icon}
                     </motion.span>
 
-                    <h4 className="
-                      relative text-[9px]
-                      font-black uppercase
-                      tracking-[0.17em]
-                      text-slate-200
-                      transition-colors
-                      group-hover:text-white
-                      sm:text-[10px]
-                    ">
+                    <h4
+                      className="
+                        relative text-[9px]
+                        font-black uppercase
+                        tracking-[0.17em]
+                        text-slate-200
+                        transition-colors
+                        group-hover:text-white
+                        sm:text-[10px]
+                      "
+                    >
                       {sport.name}
                     </h4>
 
@@ -1200,12 +1270,9 @@ const Journey = () => {
                         from-cyan-400 to-purple-400
                       "
                     />
-
                   </motion.div>
                 ))}
-
               </motion.div>
-
             </div>
 
             {/* NATIONAL MERIT */}
@@ -1228,12 +1295,15 @@ const Journey = () => {
                 sm:p-8
               "
             >
-
               <motion.div
-                animate={reduceMotion ? {} : {
-                  scale: [1, 1.3, 1],
-                  opacity: [0.3, 0.7, 0.3]
-                }}
+                animate={
+                  reduceMotion
+                    ? {}
+                    : {
+                        scale: [1, 1.3, 1],
+                        opacity: [0.3, 0.7, 0.3]
+                      }
+                }
                 transition={{
                   duration: 6,
                   repeat: Infinity,
@@ -1247,9 +1317,13 @@ const Journey = () => {
               />
 
               <motion.div
-                animate={reduceMotion ? {} : {
-                  x: ["-150%", "250%"]
-                }}
+                animate={
+                  reduceMotion
+                    ? {}
+                    : {
+                        x: ["-150%", "250%"]
+                      }
+                }
                 transition={{
                   duration: 5,
                   repeat: Infinity,
@@ -1265,16 +1339,21 @@ const Journey = () => {
                 "
               />
 
-              <div className="
-                relative z-10 flex flex-col
-                items-center gap-6 sm:flex-row
-              ">
-
+              <div
+                className="
+                  relative z-10 flex flex-col
+                  items-center gap-6 sm:flex-row
+                "
+              >
                 <motion.div
-                  animate={reduceMotion ? {} : {
-                    rotate: [0, 5, -5, 0],
-                    scale: [1, 1.04, 1]
-                  }}
+                  animate={
+                    reduceMotion
+                      ? {}
+                      : {
+                          rotate: [0, 5, -5, 0],
+                          scale: [1, 1.04, 1]
+                        }
+                  }
                   transition={{
                     duration: 6,
                     repeat: Infinity,
@@ -1298,56 +1377,62 @@ const Journey = () => {
                 </motion.div>
 
                 <div className="text-center sm:text-left">
-
-                  <div className="
-                    mb-3 flex items-center
-                    justify-center gap-2
-                    sm:justify-start
-                  ">
+                  <div
+                    className="
+                      mb-3 flex items-center
+                      justify-center gap-2
+                      sm:justify-start
+                    "
+                  >
                     <Crown size={13} className="text-yellow-400" />
 
-                    <span className="
-                      text-[9px] font-black
-                      uppercase tracking-[0.25em]
-                      text-yellow-400
-                    ">
+                    <span
+                      className="
+                        text-[9px] font-black
+                        uppercase tracking-[0.25em]
+                        text-yellow-400
+                      "
+                    >
                       Special Recognition
                     </span>
                   </div>
 
-                  <h4 className="
-                    text-xl font-black uppercase
-                    italic tracking-tight text-white
-                    sm:text-2xl
-                  ">
+                  <h4
+                    className="
+                      text-xl font-black uppercase
+                      italic tracking-tight text-white
+                      sm:text-2xl
+                    "
+                  >
                     National Merit Pass
                   </h4>
 
-                  <p className="
-                    mt-3 text-[10px]
-                    font-medium leading-6
-                    text-slate-400 sm:text-xs
-                  ">
+                  <p
+                    className="
+                      mt-3 text-[10px]
+                      font-medium leading-6
+                      text-slate-400 sm:text-xs
+                    "
+                  >
                     Recognition for excellence in the Dancing Event at{" "}
                     <span className="font-black text-yellow-400">
                       GUS Lanka
                     </span>.
                   </p>
 
-                  <div className="
-                    mt-5 inline-flex items-center gap-2
-                    text-[8px] font-black
-                    uppercase tracking-[0.2em]
-                    text-yellow-500/80
-                  ">
+                  <div
+                    className="
+                      mt-5 inline-flex items-center gap-2
+                      text-[8px] font-black
+                      uppercase tracking-[0.2em]
+                      text-yellow-500/80
+                    "
+                  >
                     Achievement Highlight
                     <Star size={12} className="fill-yellow-400" />
                   </div>
-
                 </div>
-
               </div>
-
             </motion.div>
 
             {/* BEYOND THE CODE */}
@@ -1370,12 +1455,15 @@ const Journey = () => {
                 sm:p-8
               "
             >
-
               <motion.div
-                animate={reduceMotion ? {} : {
-                  scale: [1, 1.25, 1],
-                  opacity: [0.25, 0.55, 0.25]
-                }}
+                animate={
+                  reduceMotion
+                    ? {}
+                    : {
+                        scale: [1, 1.25, 1],
+                        opacity: [0.25, 0.55, 0.25]
+                      }
+                }
                 transition={{
                   duration: 7,
                   repeat: Infinity
@@ -1389,14 +1477,15 @@ const Journey = () => {
 
               <div className="relative z-10">
 
-                <div className="
-                  mb-6 flex items-center gap-4
-                ">
-
+                <div className="mb-6 flex items-center gap-4">
                   <motion.div
-                    animate={reduceMotion ? {} : {
-                      rotate: [0, 10, -10, 0]
-                    }}
+                    animate={
+                      reduceMotion
+                        ? {}
+                        : {
+                            rotate: [0, 10, -10, 0]
+                          }
+                    }
                     transition={{
                       duration: 5,
                       repeat: Infinity
@@ -1416,29 +1505,34 @@ const Journey = () => {
                   </motion.div>
 
                   <div>
-                    <h3 className="
-                      text-lg font-black uppercase
-                      tracking-wider text-white
-                    ">
+                    <h3
+                      className="
+                        text-lg font-black uppercase
+                        tracking-wider text-white
+                      "
+                    >
                       Beyond The Code
                     </h3>
 
-                    <p className="
-                      mt-1 text-[9px] font-bold
-                      uppercase tracking-[0.2em]
-                      text-purple-300/60
-                    ">
+                    <p
+                      className="
+                        mt-1 text-[9px] font-bold
+                        uppercase tracking-[0.2em]
+                        text-purple-300/60
+                      "
+                    >
                       Creativity & Innovation
                     </p>
                   </div>
-
                 </div>
 
-                <p className="
-                  mb-7 text-xs font-medium
-                  leading-7 text-slate-400
-                  sm:text-[13px]
-                ">
+                <p
+                  className="
+                    mb-7 text-xs font-medium
+                    leading-7 text-slate-400
+                    sm:text-[13px]
+                  "
+                >
                   Technology is not just about writing code. I enjoy
                   combining technical knowledge with creativity to
                   create meaningful digital experiences and visual stories.
@@ -1459,7 +1553,6 @@ const Journey = () => {
                       hover:border-purple-400/35
                     "
                   >
-
                     <motion.div
                       whileHover={{
                         rotate: 12,
@@ -1476,25 +1569,26 @@ const Journey = () => {
                     </motion.div>
 
                     <div className="min-w-0">
-
-                      <h4 className="
-                        text-[10px] font-black
-                        uppercase tracking-wider text-white
-                      ">
+                      <h4
+                        className="
+                          text-[10px] font-black
+                          uppercase tracking-wider text-white
+                        "
+                      >
                         UI/UX & Brand Design
                       </h4>
 
-                      <p className="
-                        mt-2 text-[10px]
-                        font-medium leading-5
-                        text-slate-500
-                      ">
+                      <p
+                        className="
+                          mt-2 text-[10px]
+                          font-medium leading-5
+                          text-slate-500
+                        "
+                      >
                         Creating modern interfaces, elegant layouts,
                         visual identities, and user-focused experiences.
                       </p>
-
                     </div>
-
                   </motion.div>
 
                   {/* CINEMATIC EDITING */}
@@ -1510,7 +1604,6 @@ const Journey = () => {
                       hover:border-cyan-400/35
                     "
                   >
-
                     <motion.div
                       whileHover={{
                         rotate: -12,
@@ -1527,51 +1620,51 @@ const Journey = () => {
                     </motion.div>
 
                     <div className="min-w-0">
-
-                      <h4 className="
-                        text-[10px] font-black
-                        uppercase tracking-wider text-white
-                      ">
+                      <h4
+                        className="
+                          text-[10px] font-black
+                          uppercase tracking-wider text-white
+                        "
+                      >
                         Cinematic Editing
                       </h4>
 
-                      <p className="
-                        mt-2 text-[10px]
-                        font-medium leading-5
-                        text-slate-500
-                      ">
+                      <p
+                        className="
+                          mt-2 text-[10px]
+                          font-medium leading-5
+                          text-slate-500
+                        "
+                      >
                         Exploring cinematic visuals, creative video
                         editing, automotive aesthetics, and storytelling.
                       </p>
-
                     </div>
-
                   </motion.div>
-
                 </div>
 
-                <div className="
-                  mt-7 flex items-center gap-3
-                  border-t border-white/[0.07]
-                  pt-5
-                ">
+                <div
+                  className="
+                    mt-7 flex items-center gap-3
+                    border-t border-white/[0.07]
+                    pt-5
+                  "
+                >
                   <Zap size={13} className="text-purple-400" />
 
-                  <span className="
-                    text-[8px] font-black
-                    uppercase tracking-[0.23em]
-                    text-slate-500
-                  ">
+                  <span
+                    className="
+                      text-[8px] font-black
+                      uppercase tracking-[0.23em]
+                      text-slate-500
+                    "
+                  >
                     Learning · Creating · Innovating
                   </span>
                 </div>
-
               </div>
-
             </motion.div>
-
           </div>
-
         </div>
 
         {/* =====================================
@@ -1586,12 +1679,15 @@ const Journey = () => {
             pt-12 text-center
           "
         >
-
           <motion.div
-            animate={reduceMotion ? {} : {
-              scaleX: [0.3, 1, 0.3],
-              opacity: [0.3, 0.8, 0.3]
-            }}
+            animate={
+              reduceMotion
+                ? {}
+                : {
+                    scaleX: [0.3, 1, 0.3],
+                    opacity: [0.3, 0.8, 0.3]
+                  }
+            }
             transition={{
               duration: 5,
               repeat: Infinity,
@@ -1606,18 +1702,24 @@ const Journey = () => {
             "
           />
 
-          <p className="
-            text-[9px] font-black
-            uppercase tracking-[0.35em]
-            text-slate-600
-          ">
+          <p
+            className="
+              text-[9px] font-black
+              uppercase tracking-[0.35em]
+              text-slate-600
+            "
+          >
             The Journey Never Ends
           </p>
 
           <motion.h3
-            animate={reduceMotion ? {} : {
-              opacity: [0.8, 1, 0.8]
-            }}
+            animate={
+              reduceMotion
+                ? {}
+                : {
+                    opacity: [0.8, 1, 0.8]
+                  }
+            }
             transition={{
               duration: 4,
               repeat: Infinity
@@ -1629,32 +1731,38 @@ const Journey = () => {
             "
           >
             Always Learning.
-
-            <span className="
-              ml-2 bg-gradient-to-r
-              from-cyan-400 to-purple-400
-              bg-clip-text text-transparent
-            ">
+            <span
+              className="
+                ml-2 bg-gradient-to-r
+                from-cyan-400 to-purple-400
+                bg-clip-text text-transparent
+              "
+            >
               Always Growing.
             </span>
           </motion.h3>
 
-          <p className="
-            mt-4 text-xs font-medium
-            text-slate-500
-          ">
+          <p
+            className="
+              mt-4 text-xs font-medium
+              text-slate-500
+            "
+          >
             Building tomorrow, one achievement at a time.
           </p>
 
           <div className="mt-8 flex justify-center gap-2">
-
             {[0, 1, 2].map((i) => (
               <motion.div
                 key={i}
-                animate={reduceMotion ? {} : {
-                  opacity: [0.3, 1, 0.3],
-                  scale: [0.8, 1.2, 0.8]
-                }}
+                animate={
+                  reduceMotion
+                    ? {}
+                    : {
+                        opacity: [0.3, 1, 0.3],
+                        scale: [0.8, 1.2, 0.8]
+                      }
+                }
                 transition={{
                   duration: 2,
                   repeat: Infinity,
@@ -1666,13 +1774,9 @@ const Journey = () => {
                 "
               />
             ))}
-
           </div>
-
         </motion.div>
-
       </div>
-
     </section>
   );
 };
