@@ -256,7 +256,7 @@ export default function LoadingScreen() {
               <div className="mx-auto mt-5 flex items-center justify-center gap-3">
                 <span className="h-px w-8 bg-blue-400/40" />
                 <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-white/45">
-                  Software Developer
+                  DIGITAL INNOVATOR
                 </p>
                 <span className="h-px w-8 bg-blue-400/40" />
               </div>
