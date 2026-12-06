@@ -1,920 +1,354 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  Sparkles,
-  Code2,
-  ShieldCheck,
-} from 'lucide-react';
+import { Sparkles, Code2, ShieldCheck } from 'lucide-react';
+
+function SPMonogram({ size = 140 }: { size?: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.7 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.9, ease: 'easeOut' }}
+      className="relative flex items-center justify-center"
+      style={{ width: size, height: size }}
+    >
+      <div className="absolute inset-[15%] rounded-full bg-blue-500/20 blur-2xl" />
+
+      <svg viewBox="0 0 240 240" className="absolute inset-0 h-full w-full overflow-visible" fill="none">
+        <defs>
+          <linearGradient id="spSilver" x1="45" y1="35" x2="180" y2="190">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="25%" stopColor="#dce6f5" />
+            <stop offset="52%" stopColor="#75869d" />
+            <stop offset="72%" stopColor="#f8fbff" />
+            <stop offset="100%" stopColor="#9aaac0" />
+          </linearGradient>
+
+          <linearGradient id="spBlue" x1="100" y1="40" x2="190" y2="190">
+            <stop offset="0%" stopColor="#a5f3fc" />
+            <stop offset="35%" stopColor="#38bdf8" />
+            <stop offset="70%" stopColor="#2563eb" />
+            <stop offset="100%" stopColor="#1e40af" />
+          </linearGradient>
+
+          <linearGradient id="spOrbit" x1="20" y1="170" x2="220" y2="50">
+            <stop offset="0%" stopColor="#1d4ed8" />
+            <stop offset="45%" stopColor="#67e8f9" />
+            <stop offset="75%" stopColor="#ffffff" />
+            <stop offset="100%" stopColor="#2563eb" />
+          </linearGradient>
+
+          <filter id="spGlow">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        {/* Rotating orbital ring */}
+        <motion.g
+          animate={{ rotate: 360 }}
+          transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+          style={{ transformOrigin: '120px 120px' }}
+        >
+          <ellipse
+            cx="120"
+            cy="120"
+            rx="103"
+            ry="53"
+            stroke="url(#spOrbit)"
+            strokeWidth="2.3"
+            transform="rotate(-37 120 120)"
+            opacity="0.9"
+          />
+
+          <path
+            d="M 35 157 C 68 201 166 194 211 91"
+            stroke="url(#spOrbit)"
+            strokeWidth="3"
+            strokeLinecap="round"
+            opacity="0.8"
+            filter="url(#spGlow)"
+          />
+
+          <circle cx="210" cy="91" r="4" fill="#ffffff" filter="url(#spGlow)" />
+          <circle cx="35" cy="157" r="3" fill="#38bdf8" />
+        </motion.g>
+
+        {/* Silver S */}
+        <motion.path
+          d="M 157 62 C 145 43 113 38 88 47 C 58 58 54 83 79 96 C 96 105 139 108 151 126 C 170 153 141 181 109 183 C 83 185 62 172 55 158"
+          stroke="url(#spSilver)"
+          strokeWidth="15"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          filter="url(#spGlow)"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 1.8, ease: 'easeInOut' }}
+        />
+
+        {/* Electric blue P */}
+        <motion.path
+          d="M 104 184 L 124 55 L 159 55 C 186 55 197 72 191 91 C 185 111 170 119 146 119 L 115 119"
+          stroke="url(#spBlue)"
+          strokeWidth="15"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          filter="url(#spGlow)"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 1.8, delay: 0.3, ease: 'easeInOut' }}
+        />
+
+        {/* Highlight */}
+        <path
+          d="M 124 55 L 159 55"
+          stroke="white"
+          strokeWidth="2"
+          strokeLinecap="round"
+          opacity="0.7"
+        />
+
+        {/* Sparkle */}
+        <motion.path
+          d="M 194 34 L 197 43 L 206 46 L 197 49 L 194 58 L 191 49 L 182 46 L 191 43 Z"
+          fill="#e0f2fe"
+          filter="url(#spGlow)"
+          animate={{ opacity: [0.4, 1, 0.4], scale: [0.8, 1.15, 0.8] }}
+          transition={{ duration: 2.2, repeat: Infinity }}
+          style={{ transformOrigin: '194px 46px' }}
+        />
+      </svg>
+    </motion.div>
+  );
+}
 
 export default function LoadingScreen() {
   const [progress, setProgress] = useState(0);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          window.clearInterval(timer);
-          return 100;
-        }
+    let current = 0;
+    let timeout: ReturnType<typeof setTimeout>;
 
-        if (prev < 40) return Math.min(prev + 4, 100);
-        if (prev < 80) return Math.min(prev + 3, 100);
+    const interval = setInterval(() => {
+      const increment =
+        current < 30 ? 0.7 :
+        current < 60 ? 0.45 :
+        current < 85 ? 0.3 : 0.18;
 
-        return Math.min(prev + 2, 100);
-      });
-    }, 32);
+      current = Math.min(100, current + increment + Math.random() * 0.35);
+      setProgress(Math.floor(current));
 
-    return () => window.clearInterval(timer);
+      if (current >= 100) {
+        clearInterval(interval);
+        setProgress(100);
+
+        timeout = setTimeout(() => setDone(true), 900);
+      }
+    }, 20);
+
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeout);
+    };
   }, []);
 
-  useEffect(() => {
-    if (progress !== 100) return;
-
-    const timeout = window.setTimeout(() => {
-      setDone(true);
-    }, 650);
-
-    return () => window.clearTimeout(timeout);
-  }, [progress]);
-
-  const loadingStatus =
-    progress < 35
-      ? 'INITIALIZING EXPERIENCE'
-      : progress < 75
-      ? 'LOADING DIGITAL ASSETS'
-      : progress < 100
-      ? 'FINALIZING EXPERIENCE'
-      : 'WELCOME TO MY WORLD';
+  const status =
+    progress < 25 ? 'INITIALIZING EXPERIENCE' :
+    progress < 55 ? 'LOADING DIGITAL ASSETS' :
+    progress < 85 ? 'PREPARING INTERFACE' :
+    progress < 100 ? 'FINALIZING EXPERIENCE' :
+    'WELCOME TO MY WORLD';
 
   return (
     <AnimatePresence>
       {!done && (
         <motion.div
-          key="loading-screen"
           initial={{ opacity: 1 }}
-          exit={{
-            opacity: 0,
-            scale: 1.025,
-            filter: 'blur(10px)',
-          }}
-          transition={{
-            duration: 0.85,
-            ease: [0.76, 0, 0.24, 1],
-          }}
-          className="
-            fixed
-            inset-0
-            z-[9999]
-            overflow-hidden
-            bg-[#010413]
-            text-white
-          "
+          exit={{ opacity: 0, scale: 1.04, filter: 'blur(12px)' }}
+          transition={{ duration: 0.85, ease: 'easeInOut' }}
+          className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-[#010413] text-white"
         >
-          {/* =========================================
-              BACKGROUND ATMOSPHERE
-          ========================================= */}
-          <div className="pointer-events-none absolute inset-0">
+          {/* Background */}
+          <div className="absolute inset-0">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(15,65,145,0.20),transparent_65%)]" />
 
-            {/* Main ambient glow */}
             <motion.div
-              animate={{
-                opacity: [0.10, 0.19, 0.10],
-                scale: [1, 1.12, 1],
-              }}
-              transition={{
-                duration: 6,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-              className="
-                absolute
-                left-1/2
-                top-1/2
-                h-[420px]
-                w-[420px]
-                -translate-x-1/2
-                -translate-y-1/2
-                rounded-full
-                bg-blue-600/20
-                blur-[150px]
-                sm:h-[650px]
-                sm:w-[650px]
-              "
+              animate={{ opacity: [0.25, 0.55, 0.25], scale: [1, 1.2, 1] }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-[120px]"
             />
 
-            {/* Secondary cyan glow */}
             <motion.div
-              animate={{
-                x: [0, 45, 0],
-                y: [0, -25, 0],
-                opacity: [0.03, 0.09, 0.03],
-              }}
-              transition={{
-                duration: 9,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-              className="
-                absolute
-                right-[10%]
-                top-[15%]
-                h-72
-                w-72
-                rounded-full
-                bg-cyan-400/15
-                blur-[120px]
-              "
+              animate={{ x: ['-100%', '100%'] }}
+              transition={{ duration: 7, repeat: Infinity, ease: 'linear' }}
+              className="absolute inset-y-0 w-[35%] bg-gradient-to-r from-transparent via-blue-400/[0.035] to-transparent"
             />
 
-            {/* Grid */}
             <div
-              className="
-                absolute
-                inset-0
-                bg-[linear-gradient(to_right,#64748b_1px,transparent_1px),linear-gradient(to_bottom,#64748b_1px,transparent_1px)]
-                bg-[size:75px_75px]
-                opacity-[0.025]
-                [mask-image:radial-gradient(ellipse_at_center,black_15%,transparent_80%)]
-              "
-            />
-
-            {/* Vignette */}
-            <div
-              className="
-                absolute
-                inset-0
-                bg-[radial-gradient(ellipse_at_center,transparent_10%,rgba(1,4,19,0.55)_72%,#010413_100%)]
-              "
-            />
-
-            {/* Cinematic moving light */}
-            <motion.div
-              initial={{ x: '-160%' }}
-              animate={{ x: '170%' }}
-              transition={{
-                duration: 7,
-                repeat: Infinity,
-                repeatDelay: 2,
-                ease: 'easeInOut',
+              className="absolute inset-0 opacity-[0.035]"
+              style={{
+                backgroundImage: 'linear-gradient(rgba(100,160,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(100,160,255,0.5) 1px, transparent 1px)',
+                backgroundSize: '55px 55px',
               }}
-              className="
-                absolute
-                -top-[25%]
-                h-[150%]
-                w-[140px]
-                rotate-[12deg]
-                bg-gradient-to-r
-                from-transparent
-                via-white/[0.025]
-                to-transparent
-                blur-2xl
-              "
             />
+
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,#010413_100%)]" />
           </div>
 
-          {/* =========================================
-              CORNER DETAILS
-          ========================================= */}
-          <div className="
-            pointer-events-none
-            absolute
-            left-6
-            top-6
-            z-20
-            flex
-            items-center
-            gap-2
-            sm:left-10
-            sm:top-9
-          ">
-            <span className="
-              h-1.5
-              w-1.5
-              rounded-full
-              bg-cyan-400
-              shadow-[0_0_10px_rgba(34,211,238,0.8)]
-            " />
-            <span className="
-              text-[7px]
-              font-black
-              uppercase
-              tracking-[0.25em]
-              text-slate-600
-            ">
-              SP / SYSTEM
-            </span>
-          </div>
-
-          <div className="
-            pointer-events-none
-            absolute
-            right-6
-            top-6
-            z-20
-            text-[7px]
-            font-bold
-            tracking-[0.2em]
-            text-slate-700
-            sm:right-10
-            sm:top-9
-          ">
-            EST. 2006
-          </div>
-
-          {/* =========================================
-              MAIN CONTENT
-          ========================================= */}
-          <div
-            className="
-              relative
-              z-10
-              flex
-              min-h-[100dvh]
-              items-center
-              justify-center
-              px-5
-              py-20
-            "
-          >
-            <div
-              className="
-                flex
-                w-full
-                max-w-xl
-                flex-col
-                items-center
-                text-center
-              "
-            >
-
-              {/* WELCOME LABEL */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: 0.12,
-                  duration: 0.7,
-                }}
-                className="
-                  mb-7
-                  flex
-                  items-center
-                  gap-3
-                "
-              >
-                <span className="
-                  h-px
-                  w-7
-                  bg-gradient-to-r
-                  from-transparent
-                  to-blue-400/60
-                " />
-
-                <span className="
-                  text-[8px]
-                  font-black
-                  uppercase
-                  tracking-[0.48em]
-                  text-blue-400
-                ">
-                  Welcome to my portfolio
-                </span>
-
-                <span className="
-                  h-px
-                  w-7
-                  bg-gradient-to-l
-                  from-transparent
-                  to-blue-400/60
-                " />
-              </motion.div>
-
-              {/* =====================================
-                  SP MONOGRAM
-              ===================================== */}
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  scale: 0.75,
-                  y: 20,
-                }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                  y: 0,
-                }}
-                transition={{
-                  duration: 1,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="relative mb-10"
-              >
-                {/* Outer glow */}
-                <motion.div
-                  animate={{
-                    opacity: [0.12, 0.25, 0.12],
-                    scale: [1, 1.12, 1],
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }}
-                  className="
-                    absolute
-                    inset-[-40px]
-                    rounded-full
-                    bg-blue-500/20
-                    blur-[55px]
-                  "
-                />
-
-                {/* Orbit ring */}
-                <motion.div
-                  animate={{
-                    rotate: 360,
-                  }}
-                  transition={{
-                    duration: 18,
-                    repeat: Infinity,
-                    ease: 'linear',
-                  }}
-                  className="
-                    absolute
-                    -inset-5
-                    rounded-[2.3rem]
-                    border
-                    border-dashed
-                    border-blue-400/[0.12]
-                  "
-                />
-
-                {/* Second orbit */}
-                <motion.div
-                  animate={{
-                    rotate: -360,
-                  }}
-                  transition={{
-                    duration: 25,
-                    repeat: Infinity,
-                    ease: 'linear',
-                  }}
-                  className="
-                    absolute
-                    -inset-8
-                    rounded-full
-                    border
-                    border-cyan-400/[0.06]
-                  "
-                />
-
-                {/* Glass monogram */}
-                <motion.div
-                  animate={{
-                    scale: [1, 1.025, 1],
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }}
-                  className="
-                    relative
-                    flex
-                    h-[92px]
-                    w-[92px]
-                    items-center
-                    justify-center
-                    overflow-hidden
-                    rounded-[1.8rem]
-                    border
-                    border-white/[0.12]
-                    bg-gradient-to-br
-                    from-white/[0.09]
-                    via-white/[0.025]
-                    to-blue-500/[0.05]
-                    shadow-[0_25px_80px_rgba(0,0,0,0.55)]
-                    backdrop-blur-2xl
-                    sm:h-[104px]
-                    sm:w-[104px]
-                  "
-                >
-                  {/* Top reflection */}
-                  <div className="
-                    absolute
-                    left-[18%]
-                    right-[18%]
-                    top-0
-                    h-px
-                    bg-gradient-to-r
-                    from-transparent
-                    via-white/50
-                    to-transparent
-                  " />
-
-                  {/* Moving shine */}
-                  <motion.div
-                    initial={{ x: '-180%' }}
-                    animate={{ x: '220%' }}
-                    transition={{
-                      duration: 2.5,
-                      delay: 0.5,
-                      repeat: Infinity,
-                      repeatDelay: 3.5,
-                      ease: 'easeInOut',
-                    }}
-                    className="
-                      absolute
-                      h-[150%]
-                      w-9
-                      rotate-[18deg]
-                      bg-gradient-to-r
-                      from-transparent
-                      via-white/[0.09]
-                      to-transparent
-                      blur-md
-                    "
-                  />
-
-                  <span className="
-                    relative
-                    z-10
-                    bg-gradient-to-br
-                    from-white
-                    via-blue-100
-                    to-blue-500
-                    bg-clip-text
-                    text-[33px]
-                    font-black
-                    tracking-[-0.11em]
-                    text-transparent
-                    sm:text-[37px]
-                  ">
-                    SP
-                  </span>
-
-                  {/* Small corner accent */}
-                  <div className="
-                    absolute
-                    bottom-3
-                    right-3
-                    h-1
-                    w-1
-                    rounded-full
-                    bg-cyan-300
-                    shadow-[0_0_9px_rgba(103,232,249,0.9)]
-                  " />
-                </motion.div>
-
-                {/* Orbit sparkle */}
-                <motion.div
-                  animate={{
-                    rotate: 360,
-                  }}
-                  transition={{
-                    duration: 7,
-                    repeat: Infinity,
-                    ease: 'linear',
-                  }}
-                  className="
-                    absolute
-                    inset-[-27px]
-                  "
-                >
-                  <Sparkles
-                    size={13}
-                    className="
-                      absolute
-                      right-1
-                      top-4
-                      text-cyan-300/80
-                    "
-                  />
-                </motion.div>
-              </motion.div>
-
-              {/* =====================================
-                  NAME REVEAL
-              ===================================== */}
-              <div className="overflow-hidden pb-2">
-                <motion.h1
-                  initial={{
-                    opacity: 0,
-                    y: 45,
-                    filter: 'blur(10px)',
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                    filter: 'blur(0px)',
-                  }}
-                  transition={{
-                    delay: 0.3,
-                    duration: 0.9,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className="
-                    whitespace-nowrap
-                    text-[2.35rem]
-                    font-black
-                    uppercase
-                    leading-none
-                    tracking-[-0.075em]
-                    text-white
-                    sm:text-5xl
-                    md:text-6xl
-                  "
-                >
-                  SENESH{' '}
-                  <span className="
-                    bg-gradient-to-r
-                    from-white
-                    via-blue-100
-                    to-blue-500
-                    bg-clip-text
-                    text-transparent
-                  ">
-                    PAHAN
-                  </span>
-                </motion.h1>
-              </div>
-
-              {/* Subtitle */}
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  y: 12,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  delay: 0.55,
-                  duration: 0.7,
-                }}
-                className="
-                  mt-3
-                  flex
-                  items-center
-                  justify-center
-                  gap-2
-                "
-              >
-                <Code2 size={11} className="text-blue-400/70" />
-
-                <span className="
-                  text-[8px]
-                  font-bold
-                  uppercase
-                  tracking-[0.28em]
-                  text-slate-500
-                ">
-                  Software Developer
-                </span>
-
-                <span className="text-blue-500/50">/</span>
-
-                <ShieldCheck
-                  size={11}
-                  className="text-cyan-400/70"
-                />
-
-                <span className="
-                  text-[8px]
-                  font-bold
-                  uppercase
-                  tracking-[0.25em]
-                  text-slate-500
-                ">
-                  Technology
-                </span>
-              </motion.div>
-
-              {/* Signature line */}
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  width: 0,
-                }}
-                animate={{
-                  opacity: 1,
-                  width: 'auto',
-                }}
-                transition={{
-                  delay: 0.65,
-                  duration: 0.8,
-                }}
-                className="
-                  mt-5
-                  flex
-                  items-center
-                  justify-center
-                  gap-3
-                  overflow-hidden
-                  whitespace-nowrap
-                "
-              >
-                <span className="
-                  h-px
-                  w-7
-                  bg-blue-500/30
-                " />
-
-                <span
-                  className="
-                    text-[10px]
-                    font-medium
-                    italic
-                    tracking-[0.15em]
-                    text-slate-500
-                  "
-                  style={{
-                    fontFamily: "'Brush Script MT', 'Segoe Script', cursive",
-                  }}
-                >
-                  crafted with purpose
-                </span>
-
-                <span className="
-                  h-px
-                  w-7
-                  bg-blue-500/30
-                " />
-              </motion.div>
-
-              {/* =====================================
-                  PROGRESS
-              ===================================== */}
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  y: 15,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  delay: 0.75,
-                  duration: 0.65,
-                }}
-                className="
-                  mt-12
-                  w-full
-                  max-w-[310px]
-                "
-              >
-                {/* Status row */}
-                <div className="
-                  mb-4
-                  flex
-                  items-center
-                  justify-between
-                ">
-                  <div className="flex items-center gap-2">
-                    <motion.span
-                      animate={{
-                        opacity: [0.35, 1, 0.35],
-                      }}
-                      transition={{
-                        duration: 1.3,
-                        repeat: Infinity,
-                      }}
-                      className="
-                        h-1.5
-                        w-1.5
-                        rounded-full
-                        bg-cyan-400
-                        shadow-[0_0_8px_rgba(34,211,238,0.8)]
-                      "
-                    />
-
-                    <span className="
-                      text-[7px]
-                      font-black
-                      uppercase
-                      tracking-[0.23em]
-                      text-slate-500
-                    ">
-                      {loadingStatus}
-                    </span>
-                  </div>
-
-                  <span className="
-                    text-[10px]
-                    font-black
-                    tabular-nums
-                    tracking-wider
-                    text-blue-300
-                  ">
-                    {progress.toString().padStart(2, '0')}%
-                  </span>
-                </div>
-
-                {/* Progress track */}
-                <div className="
-                  relative
-                  h-[3px]
-                  w-full
-                  overflow-hidden
-                  rounded-full
-                  bg-white/[0.07]
-                ">
-                  <motion.div
-                    animate={{
-                      width: `${progress}%`,
-                    }}
-                    transition={{
-                      duration: 0.14,
-                      ease: 'easeOut',
-                    }}
-                    className="
-                      relative
-                      h-full
-                      rounded-full
-                      bg-gradient-to-r
-                      from-blue-700
-                      via-blue-400
-                      to-cyan-200
-                      shadow-[0_0_12px_rgba(59,130,246,0.55)]
-                    "
-                  >
-                    {/* Progress shine */}
-                    <div className="
-                      absolute
-                      inset-0
-                      bg-gradient-to-b
-                      from-white/35
-                      to-transparent
-                    " />
-
-                    {/* Glowing end point */}
-                    <div className="
-                      absolute
-                      right-0
-                      top-1/2
-                      h-2
-                      w-2
-                      -translate-y-1/2
-                      rounded-full
-                      bg-white
-                      shadow-[0_0_12px_rgba(165,243,252,1)]
-                    " />
-                  </motion.div>
-                </div>
-
-                {/* Bottom metadata */}
-                <div className="
-                  mt-3
-                  flex
-                  items-center
-                  justify-between
-                ">
-                  <span className="
-                    text-[6px]
-                    font-bold
-                    uppercase
-                    tracking-[0.2em]
-                    text-slate-700
-                  ">
-                    Personal Portfolio
-                  </span>
-
-                  <span className="
-                    text-[6px]
-                    font-bold
-                    uppercase
-                    tracking-[0.2em]
-                    text-slate-700
-                  ">
-                    Please wait
-                  </span>
-                </div>
-              </motion.div>
+          {/* Top details */}
+          <div className="absolute left-7 top-7 flex items-center gap-3 sm:left-10 sm:top-9">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/10 text-xs font-bold text-cyan-300">
+              SP
+            </div>
+            <div>
+              <p className="text-[10px] font-semibold tracking-[0.25em] text-white/60">
+                PERSONAL PORTFOLIO
+              </p>
+              <p className="mt-1 text-[9px] tracking-[0.2em] text-blue-300/50">
+                DIGITAL EXPERIENCE
+              </p>
             </div>
           </div>
 
-          {/* =========================================
-              BOTTOM BRANDING
-          ========================================= */}
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 8,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              delay: 0.85,
-              duration: 0.7,
-            }}
-            className="
-              absolute
-              bottom-7
-              left-1/2
-              z-20
-              -translate-x-1/2
-              whitespace-nowrap
-              text-center
-              sm:bottom-9
-            "
-          >
-            <p className="
-              text-[7px]
-              font-black
-              uppercase
-              tracking-[0.35em]
-              text-slate-600
-            ">
-              Portfolio OS v3.0
-            </p>
+          <div className="absolute right-7 top-9 hidden text-right sm:block">
+            <p className="text-[10px] tracking-[0.25em] text-white/35">EST. 2006</p>
+            <p className="mt-1 text-[9px] tracking-[0.2em] text-blue-300/40">VERSION 3.0</p>
+          </div>
 
-            <p className="
-              mt-2
-              text-[6px]
-              font-bold
-              uppercase
-              tracking-[0.32em]
-              text-slate-800
-            ">
-              Designed & Developed by Senesh Pahan
-            </p>
-          </motion.div>
+          {/* Main content */}
+          <div className="relative z-10 flex w-full max-w-xl flex-col items-center px-6 text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="mb-7 flex items-center gap-3"
+            >
+              <span className="h-px w-8 bg-gradient-to-r from-transparent to-blue-400/70" />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.38em] text-blue-200/70">
+                Welcome to my portfolio
+              </span>
+              <span className="h-px w-8 bg-gradient-to-l from-transparent to-blue-400/70" />
+            </motion.div>
 
-          {/* =========================================
-              CINEMATIC EXIT
-          ========================================= */}
-          <AnimatePresence>
-            {progress >= 100 && (
-              <>
-                {/* Expanding glow */}
+            {/* Custom SP Logo */}
+            <div className="mb-5">
+              <SPMonogram size={155} />
+            </div>
+
+            {/* Name */}
+            <motion.div
+              initial={{ opacity: 0, y: 25, filter: 'blur(10px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 1, delay: 0.2 }}
+            >
+              <h1 className="text-4xl font-black tracking-[0.12em] sm:text-5xl md:text-6xl">
+                SENESH
+                <span className="block bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+                  PAHAN
+                </span>
+              </h1>
+
+              <div className="mx-auto mt-5 flex items-center justify-center gap-3">
+                <span className="h-px w-8 bg-blue-400/40" />
+                <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-white/45">
+                  Software Developer
+                </p>
+                <span className="h-px w-8 bg-blue-400/40" />
+              </div>
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8, duration: 1 }}
+              className="mt-5 text-sm italic tracking-wide text-blue-200/60"
+              style={{ fontFamily: "'Brush Script MT', 'Segoe Script', cursive" }}
+            >
+              crafted with purpose.
+            </motion.p>
+
+            {/* Loading */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1, duration: 0.8 }}
+              className="mt-14 w-full max-w-sm"
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <motion.p
+                  key={status}
+                  initial={{ opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="text-[9px] font-semibold tracking-[0.2em] text-blue-200/60"
+                >
+                  {status}
+                </motion.p>
+
+                <p className="font-mono text-sm font-semibold tabular-nums text-cyan-300">
+                  {progress.toString().padStart(2, '0')}%
+                </p>
+              </div>
+
+              <div className="relative h-[3px] w-full overflow-hidden rounded-full bg-white/[0.08]">
                 <motion.div
-                  initial={{
-                    opacity: 0,
-                    scale: 0.4,
-                  }}
-                  animate={{
-                    opacity: [0, 0.32, 0],
-                    scale: [0.4, 1.5, 2],
-                  }}
-                  transition={{
-                    duration: 0.65,
-                    ease: 'easeOut',
-                  }}
-                  className="
-                    pointer-events-none
-                    absolute
-                    left-1/2
-                    top-1/2
-                    z-30
-                    h-40
-                    w-40
-                    -translate-x-1/2
-                    -translate-y-1/2
-                    rounded-full
-                    bg-blue-300/25
-                    blur-[65px]
-                  "
+                  className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-blue-600 via-blue-400 to-cyan-300 shadow-[0_0_15px_rgba(34,211,238,0.7)]"
+                  style={{ width: `${progress}%` }}
+                  transition={{ duration: 0.15, ease: 'linear' }}
                 />
 
-                {/* Horizontal flash */}
                 <motion.div
-                  initial={{
-                    opacity: 0,
-                    scaleX: 0,
-                  }}
-                  animate={{
-                    opacity: [0, 0.8, 0],
-                    scaleX: [0, 1, 1.15],
-                  }}
-                  transition={{
-                    duration: 0.6,
-                    ease: 'easeOut',
-                  }}
-                  className="
-                    pointer-events-none
-                    absolute
-                    left-1/2
-                    top-1/2
-                    z-30
-                    h-px
-                    w-[70%]
-                    -translate-x-1/2
-                    bg-gradient-to-r
-                    from-transparent
-                    via-cyan-100
-                    to-transparent
-                    shadow-[0_0_18px_rgba(147,197,253,0.7)]
-                  "
+                  animate={{ x: ['-100%', '400%'] }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
+                  className="absolute inset-y-0 w-20 bg-gradient-to-r from-transparent via-white/70 to-transparent blur-[2px]"
                 />
-              </>
-            )}
-          </AnimatePresence>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <motion.span
+                    animate={{ opacity: [0.3, 1, 0.3] }}
+                    transition={{ duration: 1.3, repeat: Infinity }}
+                    className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"
+                  />
+                  <span className="text-[9px] tracking-[0.15em] text-white/30">
+                    {progress === 100 ? 'READY TO EXPLORE' : 'PLEASE WAIT'}
+                  </span>
+                </div>
+
+                <span className="text-[9px] tracking-[0.15em] text-white/25">
+                  {progress === 100 ? 'COMPLETE' : 'LOADING'}
+                </span>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Bottom details */}
+          <div className="absolute bottom-7 flex w-full items-center justify-between px-7 sm:bottom-9 sm:px-10">
+            <div className="flex items-center gap-2 text-white/30">
+              <Code2 size={13} />
+              <span className="text-[9px] tracking-[0.17em]">PORTFOLIO OS V3.0</span>
+            </div>
+
+            <div className="flex items-center gap-2 text-white/30">
+              <ShieldCheck size={13} />
+              <span className="text-[9px] tracking-[0.13em]">DESIGNED BY SENESH PAHAN</span>
+            </div>
+          </div>
+
+          {/* Completion glow */}
+          {progress === 100 && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.3 }}
+              animate={{ opacity: [0, 0.7, 0], scale: [0.3, 1.8, 2.5] }}
+              transition={{ duration: 0.9 }}
+              className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/20 blur-[80px]"
+            />
+          )}
         </motion.div>
       )}
     </AnimatePresence>
