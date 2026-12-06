@@ -14,13 +14,45 @@ import {
   ChevronDown,
   Medal,
   Code2,
-  ShieldCheck
+  ShieldCheck,
+  Crown,
+  Zap
 } from 'lucide-react';
 
-import { motion, AnimatePresence } from 'framer-motion';
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion
+} from 'framer-motion';
+
+/* ================================
+   ANIMATION PRESETS
+================================ */
+
+const reveal = {
+  hidden: { opacity: 0, y: 35 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1]
+    }
+  }
+};
+
+const stagger = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12
+    }
+  }
+};
 
 const Journey = () => {
   const [showAllEducation, setShowAllEducation] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const education = [
     {
@@ -31,7 +63,7 @@ const Journey = () => {
       description:
         "Built a strong academic foundation while developing an early passion for technology, innovation, and creative problem-solving.",
       icon: GraduationCap,
-      accent: "blue"
+      certificateUrl: null
     },
     {
       title: "C Programming Certification",
@@ -39,9 +71,8 @@ const Journey = () => {
       duration: "May 2026",
       category: "CERTIFICATION",
       description:
-        "Successfully completed foundational training in C programming, covering programming structures, procedural logic, problem-solving, and fundamental algorithms.",
+        "Completed foundational training in C programming, covering programming structures, procedural logic, problem-solving, and fundamental algorithms.",
       icon: Code2,
-      accent: "cyan",
       certificateUrl: "/Certificate.pdf"
     },
     {
@@ -52,7 +83,6 @@ const Journey = () => {
       description:
         "Successfully completed foundational training in Java programming, covering basic syntax, program structure, and essential programming concepts.",
       icon: Award,
-      accent: "cyan",
       certificateUrl: "/cetificate1.pdf"
     },
     {
@@ -62,8 +92,7 @@ const Journey = () => {
       category: "CREATIVE SKILLS",
       description:
         "Developing practical skills in visual communication, user interface design, layout composition, branding, and modern digital aesthetics.",
-      icon: Palette,
-      accent: "emerald"
+      icon: Palette
     },
     {
       title: "Professional Communication & Skills",
@@ -72,8 +101,7 @@ const Journey = () => {
       category: "SKILL DEVELOPMENT",
       description:
         "Developing English communication, professional language skills, and mathematical problem-solving abilities through structured learning.",
-      icon: ShieldCheck,
-      accent: "pink"
+      icon: ShieldCheck
     },
     {
       title: "Higher Education",
@@ -81,24 +109,41 @@ const Journey = () => {
       duration: "Expected",
       category: "FUTURE EDUCATION",
       description:
-        "Aspiring to pursue a BSc (Hons) in Information Technology, building advanced knowledge in software development, networking, cybersecurity, and emerging technologies.",
-      icon: BookOpen,
-      accent: "purple"
+        "Aspiring to pursue a BSc (Hons) in Information Technology, developing advanced knowledge in software development, networking, cybersecurity, and emerging technologies.",
+      icon: BookOpen
     }
   ];
 
   const sports = [
-    { name: "Cricket", icon: "🏏", color: "from-blue-500/20" },
-    { name: "Volleyball", icon: "🏐", color: "from-orange-500/20" },
-    { name: "Karate", icon: "🥋", color: "from-red-500/20" },
-    { name: "Football", icon: "⚽", color: "from-sky-500/20" },
-    { name: "Throwball", icon: "🏐", color: "from-green-500/20" },
-    { name: "Chess", icon: "♟️", color: "from-purple-500/20" }
+    { name: "Cricket", icon: "🏏", color: "from-blue-500/20", glow: "rgba(59,130,246,0.3)" },
+    { name: "Volleyball", icon: "🏐", color: "from-orange-500/20", glow: "rgba(249,115,22,0.3)" },
+    { name: "Karate", icon: "🥋", color: "from-red-500/20", glow: "rgba(239,68,68,0.3)" },
+    { name: "Football", icon: "⚽", color: "from-sky-500/20", glow: "rgba(14,165,233,0.3)" },
+    { name: "Throwball", icon: "🏐", color: "from-green-500/20", glow: "rgba(34,197,94,0.3)" },
+    { name: "Chess", icon: "♟️", color: "from-purple-500/20", glow: "rgba(168,85,247,0.3)" }
   ];
 
   const visibleEducation = showAllEducation
     ? education
     : education.slice(0, 3);
+
+  const motionProps = (delay = 0) => ({
+    initial: reduceMotion ? false : "hidden",
+    whileInView: "visible",
+    viewport: { once: true, amount: 0.15 },
+    variants: {
+      hidden: { opacity: 0, y: reduceMotion ? 0 : 35 },
+      visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+          duration: reduceMotion ? 0 : 0.8,
+          delay,
+          ease: [0.22, 1, 0.36, 1]
+        }
+      }
+    }
+  });
 
   return (
     <section
@@ -107,7 +152,7 @@ const Journey = () => {
         relative
         isolate
         overflow-hidden
-        bg-[#020617]
+        bg-[#02040d]
         px-5
         py-24
         sm:px-6
@@ -116,64 +161,184 @@ const Journey = () => {
         lg:py-32
       "
     >
-      {/* BACKGROUND ATMOSPHERE */}
 
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-[-10%] top-[5%] h-[400px] w-[400px] rounded-full bg-blue-600/[0.08] blur-[150px]" />
+      {/* =================================
+          CINEMATIC BACKGROUND
+      ================================= */}
 
-        <div className="absolute bottom-[5%] right-[-10%] h-[450px] w-[450px] rounded-full bg-purple-600/[0.07] blur-[160px]" />
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
 
-        <div className="absolute left-[45%] top-[45%] h-[300px] w-[300px] rounded-full bg-cyan-500/[0.035] blur-[130px]" />
+        {/* Animated blue light */}
 
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:65px_65px] opacity-30" />
+        <motion.div
+          animate={reduceMotion ? {} : {
+            x: [0, 100, -40, 0],
+            y: [0, 60, 120, 0],
+            scale: [1, 1.2, 0.9, 1]
+          }}
+          transition={{
+            duration: 24,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="
+            absolute
+            -left-40
+            top-0
+            h-[500px]
+            w-[500px]
+            rounded-full
+            bg-blue-600/[0.10]
+            blur-[150px]
+          "
+        />
+
+        {/* Purple light */}
+
+        <motion.div
+          animate={reduceMotion ? {} : {
+            x: [0, -80, 40, 0],
+            y: [0, -50, 70, 0],
+            scale: [1, 0.85, 1.15, 1]
+          }}
+          transition={{
+            duration: 29,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="
+            absolute
+            -right-40
+            top-[25%]
+            h-[550px]
+            w-[550px]
+            rounded-full
+            bg-purple-600/[0.09]
+            blur-[170px]
+          "
+        />
+
+        {/* Cyan light */}
+
+        <motion.div
+          animate={reduceMotion ? {} : {
+            x: [0, 70, -50, 0],
+            y: [0, 80, -30, 0]
+          }}
+          transition={{
+            duration: 32,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="
+            absolute
+            bottom-0
+            left-[30%]
+            h-[400px]
+            w-[400px]
+            rounded-full
+            bg-cyan-500/[0.06]
+            blur-[150px]
+          "
+        />
+
+        {/* Grid texture */}
+
+        <div className="
+          absolute
+          inset-0
+          bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)]
+          bg-[size:70px_70px]
+          opacity-30
+        " />
+
+        {/* Floating particles */}
+
+        {[...Array(18)].map((_, i) => (
+          <motion.div
+            key={i}
+            animate={reduceMotion ? {} : {
+              y: [0, -35 - (i % 4) * 10, 0],
+              x: [0, (i % 2 === 0 ? 15 : -15), 0],
+              opacity: [0.08, 0.65, 0.08],
+              scale: [0.7, 1.3, 0.7]
+            }}
+            transition={{
+              duration: 8 + (i % 5) * 2,
+              repeat: Infinity,
+              delay: i * 0.35,
+              ease: "easeInOut"
+            }}
+            className={`
+              absolute
+              h-1
+              w-1
+              rounded-full
+              ${i % 3 === 0 ? "bg-purple-400" : i % 3 === 1 ? "bg-cyan-400" : "bg-blue-400"}
+            `}
+            style={{
+              left: `${(i * 17 + 5) % 100}%`,
+              top: `${(i * 23 + 8) % 100}%`
+            }}
+          />
+        ))}
+
       </div>
 
       <div className="container relative z-10 mx-auto max-w-7xl">
 
-        {/* SECTION HEADER */}
+        {/* =================================
+            PREMIUM HEADER
+        ================================= */}
 
-        <div className="mb-16 flex flex-col items-center text-center md:mb-24">
+        <div className="mb-20 flex flex-col items-center text-center lg:mb-28">
 
           <motion.div
-            initial={{ opacity: 0, y: -15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            {...motionProps()}
             className="
-              mb-7
+              group
+              mb-8
               inline-flex
               items-center
               gap-3
               rounded-full
               border
-              border-blue-500/20
-              bg-blue-500/[0.06]
+              border-cyan-400/20
+              bg-cyan-400/[0.06]
               px-5
-              py-2
+              py-2.5
+              shadow-[0_0_30px_rgba(34,211,238,0.06)]
               backdrop-blur-xl
             "
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-60" />
-              <span className="relative h-2 w-2 rounded-full bg-cyan-400" />
+
+            <motion.span
+              animate={reduceMotion ? {} : {
+                scale: [1, 1.5, 1],
+                opacity: [1, 0.5, 1]
+              }}
+              transition={{ duration: 2, repeat: Infinity }}
+              className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.8)]"
+            />
+
+            <span className="text-[9px] font-black uppercase tracking-[0.32em] text-cyan-300 sm:text-[10px]">
+              My Journey · My Evolution
             </span>
 
-            <span className="text-[9px] font-black uppercase tracking-[0.3em] text-blue-300 sm:text-[10px]">
-              My Journey · My Growth
-            </span>
+            <Sparkles size={13} className="text-cyan-400" />
+
           </motion.div>
 
+          {/* Animated title */}
+
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            {...motionProps(0.1)}
             className="
               text-4xl
               font-black
               uppercase
               leading-[1.05]
-              tracking-[-0.06em]
+              tracking-[-0.065em]
               text-white
               sm:text-5xl
               md:text-6xl
@@ -181,52 +346,106 @@ const Journey = () => {
             "
           >
             STORY &{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-500 bg-clip-text italic text-transparent">
+
+            <span className="
+              bg-gradient-to-r
+              from-blue-400
+              via-cyan-300
+              to-purple-500
+              bg-clip-text
+              italic
+              text-transparent
+            ">
               ACHIEVEMENTS
             </span>
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.7 }}
+            {...motionProps(0.2)}
             className="
               mt-7
               max-w-2xl
               text-sm
               font-medium
-              leading-7
+              leading-8
               text-slate-400
               sm:text-base
             "
           >
-            Every achievement tells a story. Exploring knowledge,
-            developing new skills, and building a future through
-            continuous learning and passion.
+            A journey shaped by education, creativity, determination,
+            and the constant pursuit of excellence.
           </motion.p>
 
-          <div className="mt-8 h-[2px] w-24 rounded-full bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
+          {/* Animated divider */}
+
+          <div className="relative mt-9 h-[2px] w-32 overflow-hidden rounded-full bg-white/10">
+
+            <motion.div
+              animate={reduceMotion ? {} : { x: [-130, 130] }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+              className="
+                absolute
+                inset-y-0
+                w-1/2
+                bg-gradient-to-r
+                from-transparent
+                via-cyan-400
+                to-transparent
+              "
+            />
+
+          </div>
 
         </div>
 
-        {/* MAIN GRID */}
+        {/* =================================
+            MAIN CONTENT GRID
+        ================================= */}
 
-        <div className="grid items-start gap-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20">
+        <div className="
+          grid
+          items-start
+          gap-16
+          lg:grid-cols-[1.08fr_0.92fr]
+          lg:gap-20
+        ">
 
-          {/* LEFT SIDE - EDUCATION */}
+          {/* =================================
+              ACADEMIC JOURNEY
+          ================================= */}
 
           <div className="min-w-0">
 
-            {/* HEADING */}
+            <motion.div
+              {...motionProps()}
+              className="mb-11 flex items-center gap-4"
+            >
 
-            <div className="mb-10 flex items-center gap-4">
+              <motion.div
+                whileHover={{ rotate: 8, scale: 1.1 }}
+                className="
+                  flex
+                  h-13
+                  w-13
+                  flex-shrink-0
+                  items-center
+                  justify-center
+                  rounded-2xl
+                  border
+                  border-blue-400/25
+                  bg-blue-500/10
+                  p-3
+                  shadow-[0_0_25px_rgba(59,130,246,0.08)]
+                "
+              >
+                <GraduationCap size={25} className="text-blue-400" />
+              </motion.div>
 
-              <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10">
-                <GraduationCap size={24} className="text-blue-400" />
-              </div>
-
-              <div className="min-w-0">
+              <div>
                 <h3 className="text-lg font-black uppercase tracking-wider text-white sm:text-xl">
                   Academic Journey
                 </h3>
@@ -236,109 +455,224 @@ const Journey = () => {
                 </p>
               </div>
 
-              <div className="h-px flex-grow bg-gradient-to-r from-blue-500/40 to-transparent" />
+              <div className="h-px flex-grow bg-gradient-to-r from-blue-500/50 to-transparent" />
 
-            </div>
+            </motion.div>
 
-            {/* EDUCATION TIMELINE */}
+            {/* Timeline */}
 
-            <div className="relative ml-3 border-l border-slate-700/60 pl-7 sm:ml-5 sm:pl-10">
+            <div className="relative ml-3 border-l border-blue-400/20 pl-7 sm:ml-5 sm:pl-10">
+
+              {/* Animated timeline line */}
+
+              <motion.div
+                initial={{ height: 0 }}
+                whileInView={{ height: "100%" }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 2.5,
+                  ease: "easeInOut"
+                }}
+                className="
+                  absolute
+                  left-[-1px]
+                  top-0
+                  w-[2px]
+                  bg-gradient-to-b
+                  from-blue-500
+                  via-cyan-400
+                  to-purple-500
+                  shadow-[0_0_12px_rgba(34,211,238,0.3)]
+                "
+              />
 
               <AnimatePresence initial={false}>
 
                 {visibleEducation.map((item, index) => {
+
                   const Icon = item.icon;
 
                   return (
                     <motion.div
                       key={item.title}
-                      initial={{ opacity: 0, y: 18, x: -10 }}
-                      animate={{ opacity: 1, y: 0, x: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{
-                        duration: 0.4,
-                        delay: index * 0.07
+                      initial={{
+                        opacity: 0,
+                        x: -35,
+                        y: 15
                       }}
-                      className="group relative pb-6 last:pb-0 sm:pb-7"
+                      animate={{
+                        opacity: 1,
+                        x: 0,
+                        y: 0
+                      }}
+                      exit={{
+                        opacity: 0,
+                        x: -20,
+                        y: -10
+                      }}
+                      transition={{
+                        duration: 0.65,
+                        delay: index * 0.09,
+                        ease: [0.22, 1, 0.36, 1]
+                      }}
+                      className="group relative pb-7 last:pb-0"
                     >
 
-                      {/* TIMELINE NODE */}
+                      {/* Timeline node */}
 
-                      <div className="
-                        absolute
-                        -left-[35px]
-                        top-7
-                        flex
-                        h-4
-                        w-4
-                        items-center
-                        justify-center
-                        rounded-full
-                        border-2
-                        border-slate-700
-                        bg-[#020617]
-                        transition-all
-                        duration-300
-                        group-hover:border-cyan-400
-                        group-hover:shadow-[0_0_15px_rgba(34,211,238,0.4)]
-                        sm:-left-[48px]
-                      ">
-                        <div className="h-1.5 w-1.5 rounded-full bg-slate-500 transition-colors group-hover:bg-cyan-400" />
-                      </div>
+                      <motion.div
+                        whileHover={{ scale: 1.6 }}
+                        className="
+                          absolute
+                          -left-[35px]
+                          top-7
+                          z-10
+                          h-4
+                          w-4
+                          rounded-full
+                          border-2
+                          border-cyan-400/70
+                          bg-[#02040d]
+                          shadow-[0_0_15px_rgba(34,211,238,0.35)]
+                          sm:-left-[48px]
+                        "
+                      />
 
-                      {/* EDUCATION CARD */}
+                      {/* Main card */}
 
-                      <div className="
-                        relative
-                        overflow-hidden
-                        rounded-[1.6rem]
-                        border
-                        border-white/[0.07]
-                        bg-slate-900/40
-                        p-5
-                        backdrop-blur-xl
-                        transition-all
-                        duration-500
-                        hover:-translate-y-1
-                        hover:border-blue-400/25
-                        hover:bg-slate-800/50
-                        hover:shadow-[0_15px_45px_rgba(0,0,0,0.2)]
-                        sm:p-6
-                      ">
+                      <motion.div
+                        whileHover={{
+                          y: -6,
+                          scale: 1.012
+                        }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 260,
+                          damping: 20
+                        }}
+                        className="
+                          relative
+                          overflow-hidden
+                          rounded-[1.6rem]
+                          border
+                          border-white/[0.07]
+                          bg-slate-900/45
+                          p-5
+                          backdrop-blur-2xl
+                          transition-colors
+                          duration-500
+                          hover:border-cyan-400/30
+                          hover:bg-slate-800/60
+                          hover:shadow-[0_15px_50px_rgba(0,0,0,0.25)]
+                          sm:p-6
+                        "
+                      >
 
-                        <div className="absolute -right-16 -top-16 h-36 w-36 rounded-full bg-blue-500/[0.05] blur-3xl transition-all duration-500 group-hover:bg-blue-400/[0.12]" />
+                        {/* Card animated glow */}
+
+                        <motion.div
+                          initial={{ opacity: 0 }}
+                          whileHover={{ opacity: 1 }}
+                          className="
+                            pointer-events-none
+                            absolute
+                            -right-20
+                            -top-20
+                            h-48
+                            w-48
+                            rounded-full
+                            bg-cyan-400/[0.10]
+                            blur-[65px]
+                          "
+                        />
 
                         <div className="relative z-10">
 
-                          {/* TOP ROW */}
+                          {/* Card top */}
 
-                          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
 
-                            <span className="rounded-full border border-cyan-500/15 bg-cyan-500/[0.07] px-3 py-1.5 text-[8px] font-black uppercase tracking-[0.2em] text-cyan-400">
+                            <span className="
+                              rounded-full
+                              border
+                              border-cyan-400/20
+                              bg-cyan-400/[0.07]
+                              px-3
+                              py-1.5
+                              text-[8px]
+                              font-black
+                              uppercase
+                              tracking-[0.2em]
+                              text-cyan-300
+                            ">
                               {item.category}
                             </span>
 
-                            <span className="text-[9px] font-bold tracking-wider text-slate-500 sm:text-[10px]">
+                            <span className="text-[9px] font-bold tracking-wider text-slate-500">
                               {item.duration}
                             </span>
 
                           </div>
 
-                          {/* TITLE */}
+                          {/* Icon and title */}
 
                           <div className="flex items-start gap-4">
 
-                            <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-white/[0.06] bg-white/[0.04] transition-all duration-300 group-hover:border-cyan-400/20 group-hover:bg-cyan-400/10">
-                              <Icon size={21} className="text-cyan-400" />
-                            </div>
+                            <motion.div
+                              whileHover={{
+                                rotate: 12,
+                                scale: 1.12
+                              }}
+                              transition={{
+                                type: "spring",
+                                stiffness: 300
+                              }}
+                              className="
+                                flex
+                                h-12
+                                w-12
+                                flex-shrink-0
+                                items-center
+                                justify-center
+                                rounded-2xl
+                                border
+                                border-white/[0.07]
+                                bg-white/[0.04]
+                                shadow-inner
+                                transition-colors
+                                group-hover:border-cyan-400/30
+                                group-hover:bg-cyan-400/10
+                              "
+                            >
+                              <Icon size={22} className="text-cyan-400" />
+                            </motion.div>
 
                             <div className="min-w-0 flex-1">
 
-                              <h4 className="text-base font-black leading-snug tracking-tight text-white transition-colors group-hover:text-cyan-300 sm:text-lg">
+                              <h4 className="
+                                text-base
+                                font-black
+                                leading-snug
+                                tracking-tight
+                                text-white
+                                transition-colors
+                                duration-300
+                                group-hover:text-cyan-300
+                                sm:text-lg
+                              ">
                                 {item.title}
                               </h4>
 
-                              <p className="mt-1.5 text-[9px] font-bold uppercase leading-relaxed tracking-wide text-slate-400 sm:text-[10px]">
+                              <p className="
+                                mt-2
+                                text-[9px]
+                                font-bold
+                                uppercase
+                                leading-relaxed
+                                tracking-wide
+                                text-slate-400
+                                sm:text-[10px]
+                              ">
                                 {item.institution}
                               </p>
 
@@ -346,21 +680,30 @@ const Journey = () => {
 
                           </div>
 
-                          {/* DESCRIPTION */}
+                          {/* Description */}
 
-                          <p className="mt-4 text-xs font-medium leading-6 text-slate-400 sm:text-[13px]">
+                          <p className="
+                            mt-5
+                            text-xs
+                            font-medium
+                            leading-7
+                            text-slate-400
+                            sm:text-[13px]
+                          ">
                             {item.description}
                           </p>
 
-                          {/* CERTIFICATE */}
+                          {/* Certificate link */}
 
                           {item.certificateUrl && (
+
                             <div className="mt-5 border-t border-white/[0.06] pt-4">
 
-                              <a
+                              <motion.a
                                 href={item.certificateUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                whileHover={{ x: 5 }}
                                 className="
                                   inline-flex
                                   items-center
@@ -370,23 +713,22 @@ const Journey = () => {
                                   uppercase
                                   tracking-[0.18em]
                                   text-cyan-400
-                                  transition-all
-                                  duration-300
-                                  hover:gap-4
+                                  transition-colors
                                   hover:text-white
                                 "
                               >
                                 <Award size={14} />
                                 View Certificate
                                 <ArrowRight size={13} />
-                              </a>
+                              </motion.a>
 
                             </div>
+
                           )}
 
                         </div>
 
-                      </div>
+                      </motion.div>
 
                     </motion.div>
                   );
@@ -396,76 +738,105 @@ const Journey = () => {
 
             </div>
 
-            {/* VIEW MORE BUTTON */}
+            {/* VIEW MORE */}
 
-            {education.length > 3 && (
+            <motion.div
+              {...motionProps(0.1)}
+              className="ml-3 mt-9 sm:ml-5"
+            >
 
-              <div className="ml-3 mt-8 sm:ml-5">
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.015 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => setShowAllEducation(!showAllEducation)}
+                aria-expanded={showAllEducation}
+                className="
+                  group
+                  relative
+                  flex
+                  w-full
+                  items-center
+                  justify-center
+                  gap-3
+                  overflow-hidden
+                  rounded-2xl
+                  border
+                  border-blue-400/20
+                  bg-gradient-to-r
+                  from-blue-500/[0.09]
+                  to-purple-500/[0.07]
+                  px-5
+                  py-4
+                  text-[9px]
+                  font-black
+                  uppercase
+                  tracking-[0.2em]
+                  text-cyan-300
+                  transition-all
+                  duration-300
+                  hover:border-cyan-400/40
+                  hover:shadow-[0_0_25px_rgba(34,211,238,0.09)]
+                "
+              >
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    setShowAllEducation(!showAllEducation)
-                  }
-                  aria-expanded={showAllEducation}
-                  className="
-                    group
-                    inline-flex
-                    w-full
-                    items-center
-                    justify-center
-                    gap-3
-                    rounded-2xl
-                    border
-                    border-blue-500/20
-                    bg-blue-500/[0.06]
-                    px-5
-                    py-4
-                    text-[10px]
-                    font-black
-                    uppercase
-                    tracking-[0.2em]
-                    text-blue-300
-                    transition-all
-                    duration-300
-                    hover:border-cyan-400/40
-                    hover:bg-cyan-400/[0.08]
-                    hover:text-cyan-300
-                  "
-                >
+                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.06] to-transparent transition-transform duration-700 group-hover:translate-x-full" />
 
+                <span className="relative">
                   {showAllEducation
                     ? "Show Less"
-                    : `View More Education (${education.length - 3})`}
+                    : `Explore More · ${education.length - 3} More`}
+                </span>
 
-                  <ChevronDown
-                    size={16}
-                    className={`transition-transform duration-300 ${
-                      showAllEducation ? "rotate-180" : "group-hover:translate-y-1"
-                    }`}
-                  />
+                <ChevronDown
+                  size={16}
+                  className={`relative transition-transform duration-500 ${
+                    showAllEducation
+                      ? "rotate-180"
+                      : "group-hover:translate-y-1"
+                  }`}
+                />
 
-                </button>
+              </motion.button>
 
-              </div>
-
-            )}
+            </motion.div>
 
           </div>
 
-          {/* RIGHT SIDE */}
+          {/* =================================
+              RIGHT SIDE
+          ================================= */}
 
-          <div className="min-w-0 space-y-14">
+          <div className="min-w-0 space-y-16">
 
-            {/* SPORTS SECTION */}
+            {/* SPORTS */}
 
             <div>
 
-              <div className="mb-9 flex items-center gap-4">
+              <motion.div
+                {...motionProps()}
+                className="mb-9 flex items-center gap-4"
+              >
 
-                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-yellow-500/20 bg-yellow-500/10">
-                  <Trophy size={23} className="text-yellow-400" />
-                </div>
+                <motion.div
+                  whileHover={{ rotate: -10, scale: 1.1 }}
+                  className="
+                    flex
+                    h-13
+                    w-13
+                    flex-shrink-0
+                    items-center
+                    justify-center
+                    rounded-2xl
+                    border
+                    border-yellow-400/20
+                    bg-yellow-400/[0.08]
+                    p-3
+                    shadow-[0_0_25px_rgba(234,179,8,0.06)]
+                  "
+                >
+                  <Trophy size={24} className="text-yellow-400" />
+                </motion.div>
 
                 <div>
                   <h3 className="text-lg font-black uppercase tracking-wider text-white sm:text-xl">
@@ -477,135 +848,247 @@ const Journey = () => {
                   </p>
                 </div>
 
-                <div className="h-px flex-grow bg-gradient-to-r from-yellow-500/40 to-transparent" />
+                <div className="h-px flex-grow bg-gradient-to-r from-yellow-400/40 to-transparent" />
 
-              </div>
+              </motion.div>
 
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+              <motion.div
+                variants={stagger}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.15 }}
+                className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4"
+              >
 
                 {sports.map((sport, i) => (
 
                   <motion.div
                     key={sport.name}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 0.5,
-                      delay: i * 0.07
+                    variants={reveal}
+                    whileHover={{
+                      y: -8,
+                      scale: 1.035
                     }}
-                    whileHover={{ y: -6, scale: 1.025 }}
+                    whileTap={{ scale: 0.97 }}
                     className={`
                       group
                       relative
                       flex
-                      min-h-[135px]
+                      min-h-[145px]
+                      cursor-default
                       flex-col
                       items-center
                       justify-center
                       overflow-hidden
-                      rounded-[1.5rem]
+                      rounded-[1.6rem]
                       border
                       border-white/[0.07]
                       bg-gradient-to-br
                       ${sport.color}
-                      to-slate-900/20
+                      to-slate-950/70
                       p-4
                       text-center
                       backdrop-blur-xl
                       transition-all
-                      duration-300
+                      duration-500
                       hover:border-white/20
                     `}
+                    style={{
+                      boxShadow: "0 10px 35px rgba(0,0,0,0.12)"
+                    }}
                   >
 
-                    <div className="absolute -right-8 -top-8 h-20 w-20 rounded-full bg-white/[0.03] blur-2xl transition-all duration-500 group-hover:bg-white/[0.08]" />
+                    {/* Individual glow */}
 
-                    <span className="relative mb-4 text-4xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      whileHover={{ opacity: 1 }}
+                      className="
+                        absolute
+                        inset-0
+                        opacity-0
+                        transition-opacity
+                        duration-500
+                      "
+                      style={{
+                        background: `radial-gradient(circle at center, ${sport.glow}, transparent 75%)`
+                      }}
+                    />
+
+                    <motion.span
+                      animate={reduceMotion ? {} : {
+                        y: [0, -5, 0]
+                      }}
+                      transition={{
+                        duration: 3 + i * 0.3,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: i * 0.2
+                      }}
+                      whileHover={{
+                        scale: 1.25,
+                        rotate: 12
+                      }}
+                      className="relative mb-4 text-4xl drop-shadow-lg"
+                    >
                       {sport.icon}
-                    </span>
+                    </motion.span>
 
-                    <h4 className="relative text-[9px] font-black uppercase tracking-[0.16em] text-slate-200 sm:text-[10px]">
+                    <h4 className="
+                      relative
+                      text-[9px]
+                      font-black
+                      uppercase
+                      tracking-[0.17em]
+                      text-slate-200
+                      transition-colors
+                      group-hover:text-white
+                      sm:text-[10px]
+                    ">
                       {sport.name}
                     </h4>
 
-                    <div className="mt-3 h-[2px] w-7 rounded-full bg-white/15 transition-all duration-300 group-hover:w-12 group-hover:bg-cyan-400" />
+                    <motion.div
+                      initial={{ width: 24 }}
+                      whileHover={{ width: 50 }}
+                      className="relative mt-4 h-[2px] rounded-full bg-gradient-to-r from-cyan-400 to-purple-400"
+                    />
 
                   </motion.div>
 
                 ))}
 
-              </div>
+              </motion.div>
 
             </div>
 
-            {/* NATIONAL ACHIEVEMENT */}
+            {/* NATIONAL MERIT */}
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              whileHover={{ y: -5 }}
+              {...motionProps()}
+              whileHover={{ y: -7 }}
               className="
                 group
                 relative
                 overflow-hidden
                 rounded-[2rem]
                 border
-                border-yellow-500/15
+                border-yellow-400/20
                 bg-gradient-to-br
-                from-yellow-500/[0.08]
-                via-slate-900/70
-                to-slate-950
+                from-yellow-500/[0.10]
+                via-slate-900/80
+                to-[#080b15]
                 p-6
-                shadow-2xl
+                shadow-[0_20px_60px_rgba(0,0,0,0.25)]
                 transition-all
                 duration-500
-                hover:border-yellow-400/30
+                hover:border-yellow-400/40
                 sm:p-8
               "
             >
 
-              <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-yellow-500/[0.10] blur-[70px] transition-all duration-500 group-hover:bg-yellow-400/20" />
+              {/* Gold ambient light */}
 
-              <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-yellow-500/30 to-transparent" />
+              <motion.div
+                animate={reduceMotion ? {} : {
+                  scale: [1, 1.3, 1],
+                  opacity: [0.3, 0.7, 0.3]
+                }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+                className="
+                  absolute
+                  -right-16
+                  -top-16
+                  h-56
+                  w-56
+                  rounded-full
+                  bg-yellow-400/15
+                  blur-[75px]
+                "
+              />
+
+              {/* Shine */}
+
+              <motion.div
+                animate={reduceMotion ? {} : {
+                  x: ["-150%", "250%"]
+                }}
+                transition={{
+                  duration: 5,
+                  repeat: Infinity,
+                  repeatDelay: 4,
+                  ease: "easeInOut"
+                }}
+                className="
+                  pointer-events-none
+                  absolute
+                  inset-y-0
+                  w-1/3
+                  skew-x-[-20deg]
+                  bg-gradient-to-r
+                  from-transparent
+                  via-white/[0.05]
+                  to-transparent
+                "
+              />
 
               <div className="relative z-10 flex flex-col items-center gap-6 sm:flex-row">
 
-                <div className="
-                  flex
-                  h-20
-                  w-20
-                  flex-shrink-0
-                  items-center
-                  justify-center
-                  rounded-3xl
-                  border
-                  border-yellow-300/30
-                  bg-gradient-to-br
-                  from-yellow-400
-                  to-orange-600
-                  shadow-[0_0_35px_rgba(234,179,8,0.2)]
-                  transition-transform
-                  duration-500
-                  group-hover:rotate-6
-                  group-hover:scale-105
-                ">
-                  <Medal size={38} className="text-white" />
-                </div>
+                <motion.div
+                  animate={reduceMotion ? {} : {
+                    rotate: [0, 5, -5, 0],
+                    scale: [1, 1.04, 1]
+                  }}
+                  transition={{
+                    duration: 6,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                  className="
+                    flex
+                    h-20
+                    w-20
+                    flex-shrink-0
+                    items-center
+                    justify-center
+                    rounded-[1.7rem]
+                    border
+                    border-yellow-300/30
+                    bg-gradient-to-br
+                    from-yellow-300
+                    via-yellow-500
+                    to-orange-600
+                    shadow-[0_0_40px_rgba(234,179,8,0.25)]
+                  "
+                >
+                  <Medal size={40} className="text-white drop-shadow-md" />
+                </motion.div>
 
                 <div className="text-center sm:text-left">
 
                   <div className="mb-3 flex items-center justify-center gap-2 sm:justify-start">
-                    <Star size={12} className="fill-yellow-400 text-yellow-400" />
+
+                    <Crown size={13} className="text-yellow-400" />
 
                     <span className="text-[9px] font-black uppercase tracking-[0.25em] text-yellow-400">
                       Special Recognition
                     </span>
+
                   </div>
 
-                  <h4 className="text-xl font-black uppercase italic tracking-tight text-white sm:text-2xl">
+                  <h4 className="
+                    text-xl
+                    font-black
+                    uppercase
+                    italic
+                    tracking-tight
+                    text-white
+                    sm:text-2xl
+                  ">
                     National Merit Pass
                   </h4>
 
@@ -616,9 +1099,9 @@ const Journey = () => {
                     </span>.
                   </p>
 
-                  <div className="mt-5 inline-flex items-center gap-2 text-[8px] font-black uppercase tracking-[0.2em] text-yellow-500/70">
+                  <div className="mt-5 inline-flex items-center gap-2 text-[8px] font-black uppercase tracking-[0.2em] text-yellow-500/80">
                     Achievement Highlight
-                    <Star size={12} />
+                    <Star size={12} className="fill-yellow-400" />
                   </div>
 
                 </div>
@@ -630,24 +1113,21 @@ const Journey = () => {
             {/* BEYOND THE CODE */}
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              whileHover={{ y: -4 }}
+              {...motionProps()}
+              whileHover={{ y: -5 }}
               className="
                 group
                 relative
                 overflow-hidden
                 rounded-[2rem]
                 border
-                border-purple-500/15
+                border-purple-400/15
                 bg-gradient-to-br
-                from-purple-500/[0.07]
-                via-slate-900/60
-                to-slate-950
+                from-purple-500/[0.08]
+                via-slate-900/75
+                to-[#080b15]
                 p-6
-                shadow-xl
+                shadow-[0_20px_60px_rgba(0,0,0,0.2)]
                 transition-all
                 duration-500
                 hover:border-purple-400/30
@@ -655,15 +1135,56 @@ const Journey = () => {
               "
             >
 
-              <div className="absolute -bottom-16 -right-10 h-48 w-48 rounded-full bg-purple-500/[0.10] blur-[75px] transition-all duration-500 group-hover:bg-purple-500/20" />
+              <motion.div
+                animate={reduceMotion ? {} : {
+                  scale: [1, 1.25, 1],
+                  opacity: [0.25, 0.55, 0.25]
+                }}
+                transition={{
+                  duration: 7,
+                  repeat: Infinity
+                }}
+                className="
+                  absolute
+                  -bottom-20
+                  -right-10
+                  h-56
+                  w-56
+                  rounded-full
+                  bg-purple-500/15
+                  blur-[80px]
+                "
+              />
 
               <div className="relative z-10">
 
-                <div className="mb-5 flex items-center gap-4">
+                {/* Heading */}
 
-                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-purple-400/20 bg-purple-500/10">
+                <div className="mb-6 flex items-center gap-4">
+
+                  <motion.div
+                    animate={reduceMotion ? {} : {
+                      rotate: [0, 10, -10, 0]
+                    }}
+                    transition={{
+                      duration: 5,
+                      repeat: Infinity
+                    }}
+                    className="
+                      flex
+                      h-12
+                      w-12
+                      flex-shrink-0
+                      items-center
+                      justify-center
+                      rounded-2xl
+                      border
+                      border-purple-400/20
+                      bg-purple-500/10
+                    "
+                  >
                     <Sparkles size={22} className="text-purple-400" />
-                  </div>
+                  </motion.div>
 
                   <div>
                     <h3 className="text-lg font-black uppercase tracking-wider text-white">
@@ -685,26 +1206,43 @@ const Journey = () => {
 
                 <div className="space-y-4">
 
-                  {/* DESIGN */}
+                  {/* UI UX */}
 
-                  <div className="
-                    flex
-                    items-start
-                    gap-4
-                    rounded-2xl
-                    border
-                    border-white/[0.06]
-                    bg-white/[0.025]
-                    p-4
-                    transition-all
-                    duration-300
-                    hover:border-purple-400/25
-                    hover:bg-purple-500/[0.06]
-                  ">
+                  <motion.div
+                    whileHover={{
+                      x: 6,
+                      borderColor: "rgba(192,132,252,0.35)"
+                    }}
+                    className="
+                      flex
+                      items-start
+                      gap-4
+                      rounded-2xl
+                      border
+                      border-white/[0.07]
+                      bg-white/[0.025]
+                      p-4
+                      transition-all
+                      duration-300
+                    "
+                  >
 
-                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-purple-500/10 text-purple-400">
+                    <motion.div
+                      whileHover={{ rotate: 12, scale: 1.1 }}
+                      className="
+                        flex
+                        h-11
+                        w-11
+                        flex-shrink-0
+                        items-center
+                        justify-center
+                        rounded-xl
+                        bg-purple-500/10
+                        text-purple-400
+                      "
+                    >
                       <Palette size={20} />
-                    </div>
+                    </motion.div>
 
                     <div className="min-w-0">
 
@@ -719,28 +1257,45 @@ const Journey = () => {
 
                     </div>
 
-                  </div>
+                  </motion.div>
 
                   {/* CINEMATIC */}
 
-                  <div className="
-                    flex
-                    items-start
-                    gap-4
-                    rounded-2xl
-                    border
-                    border-white/[0.06]
-                    bg-white/[0.025]
-                    p-4
-                    transition-all
-                    duration-300
-                    hover:border-cyan-400/25
-                    hover:bg-cyan-500/[0.05]
-                  ">
+                  <motion.div
+                    whileHover={{
+                      x: 6,
+                      borderColor: "rgba(34,211,238,0.35)"
+                    }}
+                    className="
+                      flex
+                      items-start
+                      gap-4
+                      rounded-2xl
+                      border
+                      border-white/[0.07]
+                      bg-white/[0.025]
+                      p-4
+                      transition-all
+                      duration-300
+                    "
+                  >
 
-                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400">
+                    <motion.div
+                      whileHover={{ rotate: -12, scale: 1.1 }}
+                      className="
+                        flex
+                        h-11
+                        w-11
+                        flex-shrink-0
+                        items-center
+                        justify-center
+                        rounded-xl
+                        bg-cyan-500/10
+                        text-cyan-400
+                      "
+                    >
                       <Camera size={20} />
-                    </div>
+                    </motion.div>
 
                     <div className="min-w-0">
 
@@ -755,17 +1310,17 @@ const Journey = () => {
 
                     </div>
 
-                  </div>
+                  </motion.div>
 
                 </div>
 
-                {/* BOTTOM LABEL */}
+                {/* Footer */}
 
-                <div className="mt-7 flex items-center gap-3 border-t border-white/[0.06] pt-5">
+                <div className="mt-7 flex items-center gap-3 border-t border-white/[0.07] pt-5">
 
-                  <div className="h-1.5 w-1.5 rounded-full bg-purple-400 shadow-[0_0_10px_rgba(192,132,252,0.7)]" />
+                  <Zap size={13} className="text-purple-400" />
 
-                  <span className="text-[8px] font-black uppercase tracking-[0.22em] text-slate-500">
+                  <span className="text-[8px] font-black uppercase tracking-[0.23em] text-slate-500">
                     Learning · Creating · Innovating
                   </span>
 
@@ -779,41 +1334,112 @@ const Journey = () => {
 
         </div>
 
-        {/* BOTTOM MESSAGE */}
+        {/* =================================
+            CINEMATIC FOOTER
+        ================================= */}
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          {...motionProps()}
           className="
+            relative
             mt-24
+            overflow-hidden
             border-t
-            border-white/[0.06]
-            pt-10
+            border-white/[0.07]
+            pt-12
             text-center
           "
         >
 
-          <p className="text-[9px] font-black uppercase tracking-[0.3em] text-slate-600">
+          <motion.div
+            animate={reduceMotion ? {} : {
+              scaleX: [0.3, 1, 0.3],
+              opacity: [0.3, 0.8, 0.3]
+            }}
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            className="
+              absolute
+              left-1/2
+              top-0
+              h-px
+              w-48
+              -translate-x-1/2
+              bg-gradient-to-r
+              from-transparent
+              via-cyan-400
+              to-transparent
+            "
+          />
+
+          <p className="
+            text-[9px]
+            font-black
+            uppercase
+            tracking-[0.35em]
+            text-slate-600
+          ">
             The Journey Never Ends
           </p>
 
-          <h3 className="
-            mt-4
-            text-xl
-            font-black
-            uppercase
-            tracking-tight
-            text-white
-            sm:text-2xl
-          ">
-            Always Learning. Always Growing.
-          </h3>
+          <motion.h3
+            animate={reduceMotion ? {} : {
+              opacity: [0.8, 1, 0.8]
+            }}
+            transition={{
+              duration: 4,
+              repeat: Infinity
+            }}
+            className="
+              mt-5
+              text-xl
+              font-black
+              uppercase
+              tracking-tight
+              text-white
+              sm:text-2xl
+              md:text-3xl
+            "
+          >
+            Always Learning.
+            <span className="
+              ml-2
+              bg-gradient-to-r
+              from-cyan-400
+              to-purple-400
+              bg-clip-text
+              text-transparent
+            ">
+              Always Growing.
+            </span>
+          </motion.h3>
 
-          <p className="mt-3 text-xs font-medium text-slate-500">
+          <p className="mt-4 text-xs font-medium text-slate-500">
             Building tomorrow, one achievement at a time.
           </p>
+
+          <div className="mt-8 flex justify-center gap-2">
+
+            {[0, 1, 2].map((i) => (
+              <motion.div
+                key={i}
+                animate={reduceMotion ? {} : {
+                  opacity: [0.3, 1, 0.3],
+                  scale: [0.8, 1.2, 0.8]
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  delay: i * 0.3
+                }}
+                className="h-1.5 w-1.5 rounded-full bg-cyan-400"
+              />
+            ))}
+
+          </div>
 
         </motion.div>
 
